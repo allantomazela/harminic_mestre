@@ -11,6 +11,7 @@ import {
 import { cn } from '@/lib/utils'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
+import { ImportWizard } from '@/components/ImportWizard'
 
 export function Sidebar() {
   return (
@@ -75,6 +76,15 @@ export function Sidebar() {
         <div className="space-y-4">
           <div className="px-3 py-2">
             <h2 className="mb-2 px-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              Gerenciar
+            </h2>
+            <div className="space-y-1">
+              <ImportWizard />
+            </div>
+          </div>
+
+          <div className="px-3 py-2">
+            <h2 className="mb-2 px-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
               Rituais Salvos
             </h2>
             <div className="space-y-1">
@@ -102,7 +112,7 @@ export function Sidebar() {
           <div className="px-3">
             <button className="flex items-center gap-3 w-full text-left py-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors">
               <PlusCircle className="h-5 w-5" />
-              Nova Playlist de Ritual
+              Nova Playlist
             </button>
           </div>
         </div>

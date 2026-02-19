@@ -1,9 +1,21 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { MOCK_PLAYLISTS, ALL_TRACKS } from '@/lib/mock-data'
 import { TrackList } from '@/components/TrackList'
-import { Music2, Library as LibraryIcon, Disc } from 'lucide-react'
+import { Music2, Library as LibraryIcon, Disc, FolderDown } from 'lucide-react'
+import { useLibrary } from '@/contexts/LibraryContext'
+import { ScrollArea } from '@/components/ui/scroll-area'
 
 export default function Library() {
+  const { localTracks } = useLibrary()
+
+  const moments = [
+    { id: 'Abertura', label: 'Abertura' },
+    { id: 'Entrada', label: 'Entrada' },
+    { id: 'Circulação', label: 'Circulação' },
+    { id: 'Encerramento', label: 'Encerramento' },
+    { id: 'Geral', label: 'Geral' },
+  ]
+
   return (
     <div className="p-6 md:p-8 pb-32">
       <div className="flex items-center gap-3 mb-8">
@@ -11,8 +23,14 @@ export default function Library() {
         <h1 className="text-3xl font-bold text-white">Sua Biblioteca</h1>
       </div>
 
-      <Tabs defaultValue="playlists" className="space-y-6">
+      <Tabs defaultValue="local" className="space-y-6">
         <TabsList className="bg-white/5 border border-white/5 text-white">
+          <TabsTrigger
+            value="local"
+            className="data-[state=active]:bg-primary data-[state=active]:text-black"
+          >
+            Locais ({localTracks.length})
+          </TabsTrigger>
           <TabsTrigger
             value="playlists"
             className="data-[state=active]:bg-primary data-[state=active]:text-black"
@@ -23,7 +41,7 @@ export default function Library() {
             value="songs"
             className="data-[state=active]:bg-primary data-[state=active]:text-black"
           >
-            Músicas
+            Músicas (Exemplo)
           </TabsTrigger>
           <TabsTrigger
             value="albums"
@@ -32,6 +50,49 @@ export default function Library() {
             Álbuns
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="local" className="space-y-6">
+          {localTracks.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-20 bg-white/5 rounded-lg border border-white/5 border-dashed">
+              <FolderDown className="h-16 w-16 mb-4 text-primary opacity-50" />
+              <h3 className="text-xl font-bold text-white mb-2">
+                Sua biblioteca local está vazia
+              </h3>
+              <p className="text-muted-foreground max-w-md text-center">
+                Importe músicas do seu computador para usar offline durante as
+                sessões. Use o botão "Importar Música" no menu lateral.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {moments.map((moment) => {
+                const tracksInMoment = localTracks.filter(
+                  (t) => t.moment === moment.id,
+                )
+                if (tracksInMoment.length === 0) return null
+
+                return (
+                  <section key={moment.id} className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <span className="h-6 w-1 bg-primary rounded-full" />
+                      <h2 className="text-xl font-bold text-white">
+                        {moment.label}
+                      </h2>
+                      <span className="text-sm text-muted-foreground ml-2">
+                        ({tracksInMoment.length})
+                      </span>
+                    </div>
+                    <TrackList
+                      tracks={tracksInMoment}
+                      contextTracks={localTracks}
+                      showAlbum={false}
+                    />
+                  </section>
+                )
+              })}
+            </div>
+          )}
+        </TabsContent>
 
         <TabsContent value="playlists" className="space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
@@ -69,7 +130,7 @@ export default function Library() {
         <TabsContent value="albums">
           <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
             <Disc className="h-16 w-16 mb-4 opacity-50" />
-            <p>Nenhum álbum salvo na biblioteca local.</p>
+            <p>Nenhum álbum salvo na biblioteca.</p>
           </div>
         </TabsContent>
       </Tabs>

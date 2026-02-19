@@ -1308,6 +1308,10 @@ body{
   max-width: max-content;
 }
 
+.max-w-md{
+  max-width: 28rem;
+}
+
 .flex-1{
   flex: 1 1 0%;
 }
@@ -1501,6 +1505,10 @@ body{
   align-items: stretch;
 }
 
+.justify-start{
+  justify-content: flex-start;
+}
+
 .justify-end{
   justify-content: flex-end;
 }
@@ -1573,6 +1581,12 @@ body{
   --tw-space-y-reverse: 0;
   margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+
+.space-y-3 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
 }
 
 .space-y-4 > :not([hidden]) ~ :not([hidden]){
@@ -1720,6 +1734,11 @@ body{
   border-color: rgb(40 40 40 / var(--tw-border-opacity, 1));
 }
 
+.border-\[\#383838\]{
+  --tw-border-opacity: 1;
+  border-color: rgb(56 56 56 / var(--tw-border-opacity, 1));
+}
+
 .border-\[--color-border\]{
   border-color: var(--color-border);
 }
@@ -1783,6 +1802,11 @@ body{
 .bg-\[\#181818\]{
   --tw-bg-opacity: 1;
   background-color: rgb(24 24 24 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#282828\]{
+  --tw-bg-opacity: 1;
+  background-color: rgb(40 40 40 / var(--tw-bg-opacity, 1));
 }
 
 .bg-\[--color-bg\]{
@@ -2152,6 +2176,10 @@ body{
   padding-right: 0.625rem;
 }
 
+.pr-4{
+  padding-right: 1rem;
+}
+
 .pr-8{
   padding-right: 2rem;
 }
@@ -2213,6 +2241,10 @@ body{
 
 .text-\[0\.8rem\]{
   font-size: 0.8rem;
+}
+
+.text-\[10px\]{
+  font-size: 10px;
 }
 
 .text-base{
@@ -2920,6 +2952,11 @@ body{
   color: hsl(var(--muted-foreground));
 }
 
+.hover\:text-red-400:hover{
+  --tw-text-opacity: 1;
+  color: rgb(248 113 113 / var(--tw-text-opacity, 1));
+}
+
 .hover\:text-sidebar-accent-foreground:hover{
   color: hsl(var(--sidebar-accent-foreground));
 }
@@ -2952,6 +2989,10 @@ body{
   background-color: hsl(var(--accent));
 }
 
+.focus\:bg-black\/40:focus{
+  background-color: rgb(0 0 0 / 0.4);
+}
+
 .focus\:text-accent-foreground:focus{
   color: hsl(var(--accent-foreground));
 }
@@ -2977,6 +3018,10 @@ body{
 
 .focus\:ring-offset-2:focus{
   --tw-ring-offset-width: 2px;
+}
+
+.focus-visible\:bg-black\/40:focus-visible{
+  background-color: rgb(0 0 0 / 0.4);
 }
 
 .focus-visible\:bg-white\/15:focus-visible{
@@ -3881,6 +3926,10 @@ body{
 
   .sm\:flex{
     display: flex;
+  }
+
+  .sm\:max-w-\[600px\]{
+    max-width: 600px;
   }
 
   .sm\:max-w-sm{
