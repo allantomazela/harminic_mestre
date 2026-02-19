@@ -28484,10 +28484,12 @@ function PlayerBar() {
 	const handleVolume = (value) => {
 		setVolume(value[0]);
 	};
+	const iconBaseClass = "text-primary transition-all duration-200 hover:brightness-125 hover:text-primary";
 	const getVolumeIcon = () => {
-		if (volume === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "h-5 w-5 text-primary" });
-		if (volume < .5) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume1, { className: "h-5 w-5 text-primary" });
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-5 w-5 text-primary" });
+		const className = cn("h-5 w-5", iconBaseClass);
+		if (volume === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className });
+		if (volume < .5) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume1, { className });
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className });
 	};
 	const handleAddToLibrary = () => {
 		if (currentTrack) toast.success("Adicionado à Biblioteca");
@@ -28535,14 +28537,14 @@ function PlayerBar() {
 							asChild: true,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								onClick: handleRemoveFromLibrary,
-								className: "text-neutral-400 hover:text-primary transition-colors",
+								className: cn("hover:scale-110", iconBaseClass),
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleMinus, { className: "h-4 w-4" })
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Remover" })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tooltip, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
 							asChild: true,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								onClick: handleAddToLibrary,
-								className: "text-neutral-400 hover:text-primary transition-colors",
+								className: cn("hover:scale-110", iconBaseClass),
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CirclePlus, { className: "h-4 w-4" })
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Adicionar" })] })]
@@ -28565,30 +28567,30 @@ function PlayerBar() {
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								variant: "ghost",
 								size: "icon",
-								className: cn("h-8 w-8 transition-all duration-200 relative hover:bg-transparent", isShuffle ? "text-primary" : "text-neutral-400 hover:text-primary"),
+								className: cn("h-8 w-8 transition-all duration-200 relative hover:bg-transparent", iconBaseClass),
 								onClick: toggleShuffle,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" }), isShuffle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" })]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" }), isShuffle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary shadow-[0_0_4px_theme(colors.primary.DEFAULT)]" })]
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Ordem Aleatória" })] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-neutral-400 hover:text-primary hover:bg-transparent transition-colors",
+							className: cn("hover:bg-transparent hover:scale-105", iconBaseClass),
 							onClick: prevTrack,
 							disabled: !currentTrack,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-5 w-5 fill-current" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							size: "icon",
-							className: "h-8 w-8 rounded-full bg-white hover:scale-105 transition-all hover:bg-white shadow-lg flex items-center justify-center p-0",
+							className: cn("h-10 w-10 rounded-full bg-transparent border border-primary hover:bg-primary/10 shadow-[0_0_10px_rgba(50,205,50,0.2)] hover:shadow-[0_0_20px_rgba(50,205,50,0.4)] flex items-center justify-center p-0 transition-all hover:scale-105", iconBaseClass),
 							onClick: togglePlay,
 							disabled: !currentTrack,
-							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-black text-black" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-black text-black translate-x-0.5" })
+							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-5 w-5 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-5 w-5 fill-current translate-x-0.5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-neutral-400 hover:text-primary hover:bg-transparent transition-colors",
+							className: cn("hover:bg-transparent hover:scale-105", iconBaseClass),
 							onClick: nextTrack,
 							disabled: !currentTrack,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-5 w-5 fill-current" })
@@ -28598,9 +28600,9 @@ function PlayerBar() {
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								variant: "ghost",
 								size: "icon",
-								className: cn("h-8 w-8 transition-all duration-200 relative hover:bg-transparent", repeatMode !== "none" ? "text-primary" : "text-neutral-400 hover:text-primary"),
+								className: cn("h-8 w-8 transition-all duration-200 relative hover:bg-transparent", iconBaseClass),
 								onClick: toggleRepeat,
-								children: [repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" }), repeatMode !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" })]
+								children: [repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" }), repeatMode !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary shadow-[0_0_4px_theme(colors.primary.DEFAULT)]" })]
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipContent, { children: [
 							repeatMode === "none" && "Não Repetir",
@@ -28640,7 +28642,7 @@ function PlayerBar() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-primary hover:text-primary/80 hover:bg-transparent h-8 w-8 transition-colors",
+							className: cn("h-8 w-8 hover:bg-transparent", iconBaseClass),
 							onClick: () => handleFeatureNotImplemented("Letras"),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicVocal, { className: "h-4 w-4" })
 						})
@@ -28650,7 +28652,7 @@ function PlayerBar() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-primary hover:text-primary/80 hover:bg-transparent h-8 w-8 transition-colors",
+							className: cn("h-8 w-8 hover:bg-transparent", iconBaseClass),
 							onClick: () => handleFeatureNotImplemented("Fila de Reprodução"),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ListMusic, { className: "h-4 w-4" })
 						})
@@ -28660,7 +28662,7 @@ function PlayerBar() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-primary hover:text-primary/80 hover:bg-transparent h-8 w-8 transition-colors",
+							className: cn("h-8 w-8 hover:bg-transparent", iconBaseClass),
 							onClick: () => handleFeatureNotImplemented("Dispositivo"),
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonitorSpeaker, { className: "h-4 w-4" })
 						})
@@ -28670,7 +28672,7 @@ function PlayerBar() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-neutral-400 hover:text-white hover:bg-transparent h-8 w-8 p-0",
+							className: "hover:bg-transparent h-8 w-8 p-0",
 							onClick: () => setVolume(volume === 0 ? .8 : 0),
 							children: getVolumeIcon()
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
@@ -28686,7 +28688,7 @@ function PlayerBar() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-primary hover:text-primary/80 hover:bg-transparent h-8 w-8 ml-1 transition-colors hover:scale-110",
+							className: cn("h-8 w-8 ml-1 hover:bg-transparent hover:scale-110", iconBaseClass),
 							onClick: toggleFullScreen,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "h-4 w-4" })
 						})
@@ -30098,4 +30100,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-D5zpV7wT.js.map
+//# sourceMappingURL=index-DyZte84e.js.map
