@@ -16,8 +16,8 @@
     --popover: 0 0% 11%;
     --popover-foreground: 0 0% 100%;
 
-    /* Lime Green Accent - Spotify Green equivalent */
-    --primary: 141 73% 48%; /* #1ed760 */
+    /* Lime Green Accent - #32CD32 */
+    --primary: 120 61% 50%;
     --primary-foreground: 0 0% 0%; /* Black text on green */
 
     --secondary: 0 0% 20%;
@@ -27,25 +27,25 @@
     --muted-foreground: 0 0% 70%;
 
     --accent: 0 0% 15%;
-    --accent-foreground: 141 73% 48%; /* Green text on accent */
+    --accent-foreground: 120 61% 50%; /* Green text on accent */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 141 73% 48%;
+    --ring: 120 61% 50%;
 
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 0%;
     --sidebar-foreground: 0 0% 70%;
-    --sidebar-primary: 141 73% 48%;
+    --sidebar-primary: 120 61% 50%;
     --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 141 73% 48%;
+    --sidebar-accent-foreground: 120 61% 50%;
     --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 141 73% 48%;
+    --sidebar-ring: 120 61% 50%;
   }
 
   body {
