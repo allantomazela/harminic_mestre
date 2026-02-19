@@ -82,7 +82,7 @@ export default function RitualDetail() {
           className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-all"
           onClick={handlePlayAll}
         >
-          <Play className="h-7 w-7 fill-current translate-x-0.5" />
+          <Play className="h-7 w-7 fill-current" />
         </Button>
         <Button
           variant="ghost"

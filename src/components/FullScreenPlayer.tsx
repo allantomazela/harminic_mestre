@@ -86,7 +86,7 @@ export function FullScreenPlayer() {
             {isPlaying ? (
               <Pause className="h-14 w-14 fill-primary-foreground text-primary-foreground" />
             ) : (
-              <Play className="h-14 w-14 fill-primary-foreground text-primary-foreground translate-x-1" />
+              <Play className="h-14 w-14 fill-primary-foreground text-primary-foreground" />
             )}
           </Button>
 

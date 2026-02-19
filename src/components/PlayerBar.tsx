@@ -196,7 +196,7 @@ export function PlayerBar() {
             {isPlaying ? (
               <Pause className="h-5 w-5 fill-current" />
             ) : (
-              <Play className="h-5 w-5 fill-current translate-x-0.5" />
+              <Play className="h-5 w-5 fill-current" />
             )}
           </Button>
 

@@ -28585,7 +28585,7 @@ function PlayerBar() {
 							className: cn("h-10 w-10 rounded-full bg-transparent border border-primary hover:bg-primary/10 shadow-[0_0_10px_rgba(50,205,50,0.2)] hover:shadow-[0_0_20px_rgba(50,205,50,0.4)] flex items-center justify-center p-0 transition-all hover:scale-105", iconBaseClass),
 							onClick: togglePlay,
 							disabled: !currentTrack,
-							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-5 w-5 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-5 w-5 fill-current translate-x-0.5" })
+							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-5 w-5 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-5 w-5 fill-current" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
@@ -28759,7 +28759,7 @@ function FullScreenPlayer() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								className: "h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_40px_rgba(30,215,96,0.4)] transition-all hover:scale-105",
 								onClick: togglePlay,
-								children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-14 w-14 fill-primary-foreground text-primary-foreground" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-14 w-14 fill-primary-foreground text-primary-foreground translate-x-1" })
+								children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-14 w-14 fill-primary-foreground text-primary-foreground" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-14 w-14 fill-primary-foreground text-primary-foreground" })
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "outline",
@@ -29436,7 +29436,7 @@ function RitualDetail() {
 					size: "icon",
 					className: "h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-all",
 					onClick: handlePlayAll,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-7 w-7 fill-current translate-x-0.5" })
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-7 w-7 fill-current" })
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					variant: "ghost",
 					size: "icon",
@@ -30100,4 +30100,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-DyZte84e.js.map
+//# sourceMappingURL=index-Dom7EE5g.js.map
