@@ -6,47 +6,46 @@
 
 @layer base {
   :root {
-    /* Base Dark Theme (Default) */
-    --background: 0 0% 7%; /* #121212 */
+    /* High Contrast Black & Lime Green Theme */
+    --background: 0 0% 0%; /* Deep Black */
     --foreground: 0 0% 100%;
 
-    --card: 0 0% 9.4%; /* #181818 */
+    --card: 0 0% 11%; /* #1c1c1c - Dark Charcoal for cards */
     --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 9.4%;
+    --popover: 0 0% 11%;
     --popover-foreground: 0 0% 100%;
 
-    /* Masonic Gold #D4AF37 -> HSL: 46, 65%, 52% */
-    --primary: 46 65% 52%;
-    --primary-foreground: 0 0% 0%;
+    /* Lime Green Accent - Spotify Green equivalent */
+    --primary: 141 73% 48%; /* #1ed760 */
+    --primary-foreground: 0 0% 0%; /* Black text on green */
 
-    /* Masonic Blue #1D4ED8 -> HSL: 224, 76%, 48% */
-    --secondary: 224 76% 48%;
+    --secondary: 0 0% 20%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 70%; /* #B3B3B3 */
+    --muted-foreground: 0 0% 70%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 141 73% 48%; /* Green text on accent */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 46 65% 52%;
+    --ring: 141 73% 48%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 5%; /* Slightly darker than main bg */
+    --sidebar-background: 0 0% 0%;
     --sidebar-foreground: 0 0% 70%;
-    --sidebar-primary: 46 65% 52%;
+    --sidebar-primary: 141 73% 48%;
     --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-accent-foreground: 141 73% 48%;
     --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 46 65% 52%;
+    --sidebar-ring: 141 73% 48%;
   }
 
   body {

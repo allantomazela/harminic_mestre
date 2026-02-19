@@ -15,7 +15,7 @@ import { ImportWizard } from '@/components/ImportWizard'
 
 export function Sidebar() {
   return (
-    <div className="w-60 flex-col fixed left-0 top-0 bottom-[90px] bg-sidebar border-r border-border hidden md:flex z-20">
+    <div className="w-60 flex-col fixed left-0 top-0 bottom-[90px] bg-black border-r border-border hidden md:flex z-20">
       <div className="p-6">
         <div className="flex items-center gap-2 mb-8 px-2">
           <Compass className="h-8 w-8 text-primary" />
@@ -29,10 +29,10 @@ export function Sidebar() {
             to="/"
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors',
+                'flex items-center gap-3 px-3 py-2 text-sm font-bold rounded-md transition-colors',
                 isActive
-                  ? 'bg-accent text-white'
-                  : 'text-muted-foreground hover:text-white hover:bg-white/5',
+                  ? 'text-primary'
+                  : 'text-muted-foreground hover:text-white',
               )
             }
           >
@@ -43,10 +43,10 @@ export function Sidebar() {
             to="/search"
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors',
+                'flex items-center gap-3 px-3 py-2 text-sm font-bold rounded-md transition-colors',
                 isActive
-                  ? 'bg-accent text-white'
-                  : 'text-muted-foreground hover:text-white hover:bg-white/5',
+                  ? 'text-primary'
+                  : 'text-muted-foreground hover:text-white',
               )
             }
           >
@@ -57,10 +57,10 @@ export function Sidebar() {
             to="/library"
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors',
+                'flex items-center gap-3 px-3 py-2 text-sm font-bold rounded-md transition-colors',
                 isActive
-                  ? 'bg-accent text-white'
-                  : 'text-muted-foreground hover:text-white hover:bg-white/5',
+                  ? 'text-primary'
+                  : 'text-muted-foreground hover:text-white',
               )
             }
           >

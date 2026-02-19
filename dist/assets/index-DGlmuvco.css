@@ -514,47 +514,46 @@ video {
 }
 
 :root {
-    /* Base Dark Theme (Default) */
-    --background: 0 0% 7%; /* #121212 */
+    /* High Contrast Black & Lime Green Theme */
+    --background: 0 0% 0%; /* Deep Black */
     --foreground: 0 0% 100%;
 
-    --card: 0 0% 9.4%; /* #181818 */
+    --card: 0 0% 11%; /* #1c1c1c - Dark Charcoal for cards */
     --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 9.4%;
+    --popover: 0 0% 11%;
     --popover-foreground: 0 0% 100%;
 
-    /* Masonic Gold #D4AF37 -> HSL: 46, 65%, 52% */
-    --primary: 46 65% 52%;
-    --primary-foreground: 0 0% 0%;
+    /* Lime Green Accent - Spotify Green equivalent */
+    --primary: 141 73% 48%; /* #1ed760 */
+    --primary-foreground: 0 0% 0%; /* Black text on green */
 
-    /* Masonic Blue #1D4ED8 -> HSL: 224, 76%, 48% */
-    --secondary: 224 76% 48%;
+    --secondary: 0 0% 20%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 70%; /* #B3B3B3 */
+    --muted-foreground: 0 0% 70%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 141 73% 48%; /* Green text on accent */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 46 65% 52%;
+    --ring: 141 73% 48%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 5%; /* Slightly darker than main bg */
+    --sidebar-background: 0 0% 0%;
     --sidebar-foreground: 0 0% 70%;
-    --sidebar-primary: 46 65% 52%;
+    --sidebar-primary: 141 73% 48%;
     --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-accent-foreground: 141 73% 48%;
     --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 46 65% 52%;
+    --sidebar-ring: 141 73% 48%;
   }
 
 body{
@@ -1729,16 +1728,6 @@ body{
   border-style: dashed;
 }
 
-.border-\[\#282828\]{
-  --tw-border-opacity: 1;
-  border-color: rgb(40 40 40 / var(--tw-border-opacity, 1));
-}
-
-.border-\[\#383838\]{
-  --tw-border-opacity: 1;
-  border-color: rgb(56 56 56 / var(--tw-border-opacity, 1));
-}
-
 .border-\[--color-border\]{
   border-color: var(--color-border);
 }
@@ -1799,16 +1788,6 @@ body{
   border-top-color: transparent;
 }
 
-.bg-\[\#181818\]{
-  --tw-bg-opacity: 1;
-  background-color: rgb(24 24 24 / var(--tw-bg-opacity, 1));
-}
-
-.bg-\[\#282828\]{
-  --tw-bg-opacity: 1;
-  background-color: rgb(40 40 40 / var(--tw-bg-opacity, 1));
-}
-
 .bg-\[--color-bg\]{
   background-color: var(--color-bg);
 }
@@ -1821,8 +1800,8 @@ body{
   background-color: hsl(var(--background));
 }
 
-.bg-background\/50{
-  background-color: hsl(var(--background) / 0.5);
+.bg-background\/80{
+  background-color: hsl(var(--background) / 0.8);
 }
 
 .bg-black{
@@ -1836,6 +1815,10 @@ body{
 
 .bg-black\/40{
   background-color: rgb(0 0 0 / 0.4);
+}
+
+.bg-black\/50{
+  background-color: rgb(0 0 0 / 0.5);
 }
 
 .bg-black\/80{
@@ -1852,6 +1835,10 @@ body{
 
 .bg-card{
   background-color: hsl(var(--card));
+}
+
+.bg-card\/50{
+  background-color: hsl(var(--card) / 0.5);
 }
 
 .bg-destructive{
@@ -1907,11 +1894,6 @@ body{
   background-color: transparent;
 }
 
-.bg-white{
-  --tw-bg-opacity: 1;
-  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
-}
-
 .bg-white\/10{
   background-color: rgb(255 255 255 / 0.1);
 }
@@ -1937,21 +1919,9 @@ body{
   background-image: linear-gradient(to right, var(--tw-gradient-stops));
 }
 
-.from-\[\#121212\]{
-  --tw-gradient-from: #121212 var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(18 18 18 / 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
-.from-\[\#404040\]{
-  --tw-gradient-from: #404040 var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(64 64 64 / 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
-.from-blue-900\/20{
-  --tw-gradient-from: rgb(30 58 138 / 0.2) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(30 58 138 / 0) var(--tw-gradient-to-position);
+.from-primary\/10{
+  --tw-gradient-from: hsl(var(--primary) / 0.1) var(--tw-gradient-from-position);
+  --tw-gradient-to: hsl(var(--primary) / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
@@ -1961,12 +1931,14 @@ body{
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
-.to-background{
-  --tw-gradient-to: hsl(var(--background)) var(--tw-gradient-to-position);
+.from-zinc-800{
+  --tw-gradient-from: #27272a var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(39 39 42 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
-.to-black{
-  --tw-gradient-to: #000 var(--tw-gradient-to-position);
+.to-background{
+  --tw-gradient-to: hsl(var(--background)) var(--tw-gradient-to-position);
 }
 
 .to-primary\/40{
@@ -1985,16 +1957,12 @@ body{
   background-position: center;
 }
 
-.fill-background{
-  fill: hsl(var(--background));
-}
-
-.fill-black{
-  fill: #000;
-}
-
 .fill-current{
   fill: currentColor;
+}
+
+.fill-primary-foreground{
+  fill: hsl(var(--primary-foreground));
 }
 
 .object-cover{
@@ -2333,15 +2301,6 @@ body{
   color: hsl(var(--accent-foreground));
 }
 
-.text-background{
-  color: hsl(var(--background));
-}
-
-.text-black{
-  --tw-text-opacity: 1;
-  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
-}
-
 .text-blue-400{
   --tw-text-opacity: 1;
   color: rgb(96 165 250 / var(--tw-text-opacity, 1));
@@ -2483,8 +2442,8 @@ body{
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
-.shadow-\[0_0_40px_rgba\(212\2c 175\2c 55\2c 0\.4\)\]{
-  --tw-shadow: 0 0 40px rgba(212,175,55,0.4);
+.shadow-\[0_0_40px_rgba\(30\2c 215\2c 96\2c 0\.4\)\]{
+  --tw-shadow: 0 0 40px rgba(30,215,96,0.4);
   --tw-shadow-colored: 0 0 40px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
@@ -2855,27 +2814,32 @@ body{
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.hover\:scale-110:hover{
+  --tw-scale-x: 1.1;
+  --tw-scale-y: 1.1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .hover\:scale-\[1\.02\]:hover{
   --tw-scale-x: 1.02;
   --tw-scale-y: 1.02;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
-.hover\:bg-\[\#282828\]:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(40 40 40 / var(--tw-bg-opacity, 1));
+.hover\:border-white\/5:hover{
+  border-color: rgb(255 255 255 / 0.05);
 }
 
 .hover\:bg-accent:hover{
   background-color: hsl(var(--accent));
 }
 
-.hover\:bg-black\/40:hover{
-  background-color: rgb(0 0 0 / 0.4);
+.hover\:bg-black\/70:hover{
+  background-color: rgb(0 0 0 / 0.7);
 }
 
-.hover\:bg-black\/60:hover{
-  background-color: rgb(0 0 0 / 0.6);
+.hover\:bg-card:hover{
+  background-color: hsl(var(--card));
 }
 
 .hover\:bg-destructive\/80:hover{
@@ -2918,11 +2882,6 @@ body{
   background-color: transparent;
 }
 
-.hover\:bg-white:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
-}
-
 .hover\:bg-white\/10:hover{
   background-color: rgb(255 255 255 / 0.1);
 }
@@ -2950,6 +2909,10 @@ body{
 
 .hover\:text-muted-foreground:hover{
   color: hsl(var(--muted-foreground));
+}
+
+.hover\:text-primary:hover{
+  color: hsl(var(--primary));
 }
 
 .hover\:text-red-400:hover{
@@ -3012,6 +2975,10 @@ body{
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
+.focus\:ring-primary:focus{
+  --tw-ring-color: hsl(var(--primary));
+}
+
 .focus\:ring-ring:focus{
   --tw-ring-color: hsl(var(--ring));
 }
@@ -3024,8 +2991,8 @@ body{
   background-color: rgb(0 0 0 / 0.4);
 }
 
-.focus-visible\:bg-white\/15:focus-visible{
-  background-color: rgb(255 255 255 / 0.15);
+.focus-visible\:bg-white\/10:focus-visible{
+  background-color: rgb(255 255 255 / 0.1);
 }
 
 .focus-visible\:outline-none:focus-visible{
@@ -3114,6 +3081,10 @@ body{
 
 .group:hover .group-hover\:bg-purple-900\/60{
   background-color: rgb(88 28 135 / 0.6);
+}
+
+.group:hover .group-hover\:text-primary{
+  color: hsl(var(--primary));
 }
 
 .group:hover .group-hover\:text-white{
@@ -3445,13 +3416,12 @@ body{
   color: hsl(var(--accent-foreground));
 }
 
-.data-\[state\=active\]\:text-black[data-state="active"]{
-  --tw-text-opacity: 1;
-  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
-}
-
 .data-\[state\=active\]\:text-foreground[data-state="active"]{
   color: hsl(var(--foreground));
+}
+
+.data-\[state\=active\]\:text-primary-foreground[data-state="active"]{
+  color: hsl(var(--primary-foreground));
 }
 
 .data-\[state\=checked\]\:text-primary-foreground[data-state="checked"]{

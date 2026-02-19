@@ -90,7 +90,7 @@ export function ImportWizard() {
           Importar Música
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] bg-[#181818] border-[#282828] text-white">
+      <DialogContent className="sm:max-w-[600px] bg-card border-border text-white">
         <DialogHeader>
           <DialogTitle>Importar Músicas Locais</DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -101,7 +101,7 @@ export function ImportWizard() {
 
         <div className="space-y-4 py-4">
           <div
-            className="border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:bg-white/5 transition-colors cursor-pointer"
+            className="border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:bg-white/5 transition-colors cursor-pointer group"
             onClick={() => fileInputRef.current?.click()}
           >
             <Input
@@ -113,7 +113,7 @@ export function ImportWizard() {
               onChange={handleFileSelect}
             />
             <div className="flex flex-col items-center gap-2">
-              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/40 transition-colors">
                 <Plus className="h-6 w-6 text-primary" />
               </div>
               <p className="text-sm font-medium">
@@ -181,7 +181,7 @@ export function ImportWizard() {
                             <SelectTrigger className="h-7 text-xs bg-black/20 border-transparent focus:bg-black/40">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
-                            <SelectContent className="bg-[#282828] border-[#383838] text-white">
+                            <SelectContent className="bg-card border-border text-white">
                               <SelectItem value="Geral">Geral</SelectItem>
                               <SelectItem value="Abertura">Abertura</SelectItem>
                               <SelectItem value="Entrada">Entrada</SelectItem>
@@ -215,6 +215,7 @@ export function ImportWizard() {
           <Button
             onClick={handleImport}
             disabled={items.length === 0 || isImporting}
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
           >
             {isImporting ? 'Importando...' : `Importar ${items.length} músicas`}
           </Button>

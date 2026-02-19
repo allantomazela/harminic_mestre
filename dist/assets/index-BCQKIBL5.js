@@ -27570,7 +27570,7 @@ function ImportWizard() {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-5 w-5" }), "Importar Música"]
 			})
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-			className: "sm:max-w-[600px] bg-[#181818] border-[#282828] text-white",
+			className: "sm:max-w-[600px] bg-card border-border text-white",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Importar Músicas Locais" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
 					className: "text-muted-foreground",
@@ -27579,7 +27579,7 @@ function ImportWizard() {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-4 py-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:bg-white/5 transition-colors cursor-pointer",
+						className: "border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:bg-white/5 transition-colors cursor-pointer group",
 						onClick: () => fileInputRef.current?.click(),
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 							ref: fileInputRef,
@@ -27592,7 +27592,7 @@ function ImportWizard() {
 							className: "flex flex-col items-center gap-2",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center",
+									className: "h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/40 transition-colors",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-6 w-6 text-primary" })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -27653,7 +27653,7 @@ function ImportWizard() {
 													className: "h-7 text-xs bg-black/20 border-transparent focus:bg-black/40",
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" })
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, {
-													className: "bg-[#282828] border-[#383838] text-white",
+													className: "bg-card border-border text-white",
 													children: [
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Geral",
@@ -27697,6 +27697,7 @@ function ImportWizard() {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					onClick: handleImport,
 					disabled: items.length === 0 || isImporting,
+					className: "bg-primary text-primary-foreground hover:bg-primary/90",
 					children: isImporting ? "Importando..." : `Importar ${items.length} músicas`
 				})] })
 			]
@@ -27705,7 +27706,7 @@ function ImportWizard() {
 }
 function Sidebar() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "w-60 flex-col fixed left-0 top-0 bottom-[90px] bg-sidebar border-r border-border hidden md:flex z-20",
+		className: "w-60 flex-col fixed left-0 top-0 bottom-[90px] bg-black border-r border-border hidden md:flex z-20",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "p-6",
@@ -27720,17 +27721,17 @@ function Sidebar() {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavLink, {
 							to: "/",
-							className: ({ isActive }) => cn("flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors", isActive ? "bg-accent text-white" : "text-muted-foreground hover:text-white hover:bg-white/5"),
+							className: ({ isActive }) => cn("flex items-center gap-3 px-3 py-2 text-sm font-bold rounded-md transition-colors", isActive ? "text-primary" : "text-muted-foreground hover:text-white"),
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(House, { className: "h-5 w-5" }), "Início"]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavLink, {
 							to: "/search",
-							className: ({ isActive }) => cn("flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors", isActive ? "bg-accent text-white" : "text-muted-foreground hover:text-white hover:bg-white/5"),
+							className: ({ isActive }) => cn("flex items-center gap-3 px-3 py-2 text-sm font-bold rounded-md transition-colors", isActive ? "text-primary" : "text-muted-foreground hover:text-white"),
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search$1, { className: "h-5 w-5" }), "Buscar"]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavLink, {
 							to: "/library",
-							className: ({ isActive }) => cn("flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors", isActive ? "bg-accent text-white" : "text-muted-foreground hover:text-white hover:bg-white/5"),
+							className: ({ isActive }) => cn("flex items-center gap-3 px-3 py-2 text-sm font-bold rounded-md transition-colors", isActive ? "text-primary" : "text-muted-foreground hover:text-white"),
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library$1, { className: "h-5 w-5" }), "Sua Biblioteca"]
 						})
 					]
@@ -28343,7 +28344,7 @@ function PlayerBar() {
 		setVolume(value[0]);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "fixed bottom-0 left-0 right-0 h-[90px] bg-[#181818] border-t border-[#282828] px-4 flex items-center justify-between z-50",
+		className: "fixed bottom-0 left-0 right-0 h-[90px] bg-card border-t border-border px-4 flex items-center justify-between z-50",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex items-center gap-4 w-[30%] min-w-[200px]",
@@ -28354,7 +28355,7 @@ function PlayerBar() {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-col overflow-hidden",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-sm font-semibold text-white truncate hover:underline cursor-pointer",
+						className: "text-sm font-semibold text-white truncate hover:underline cursor-pointer hover:text-primary transition-colors",
 						children: currentTrack.title
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "text-xs text-muted-foreground truncate hover:text-white cursor-pointer transition-colors",
@@ -28382,29 +28383,29 @@ function PlayerBar() {
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "ghost",
 								size: "icon",
-								className: "text-muted-foreground hover:text-white h-8 w-8",
+								className: "text-muted-foreground hover:text-white h-8 w-8 hover:scale-110 transition-transform",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" })
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Ordem Aleatória" })] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white",
+							className: "text-muted-foreground hover:text-white hover:scale-110 transition-transform",
 							onClick: prevTrack,
 							disabled: !currentTrack,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-5 w-5 fill-current" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							size: "icon",
-							className: "h-8 w-8 rounded-full bg-white text-black hover:scale-105 transition-transform hover:bg-white",
+							className: "h-8 w-8 rounded-full bg-primary text-primary-foreground hover:scale-105 transition-transform hover:bg-primary/90 shadow-md",
 							onClick: togglePlay,
 							disabled: !currentTrack,
-							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-black" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-black translate-x-0.5" })
+							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current translate-x-0.5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white",
+							className: "text-muted-foreground hover:text-white hover:scale-110 transition-transform",
 							onClick: nextTrack,
 							disabled: !currentTrack,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-5 w-5 fill-current" })
@@ -28414,7 +28415,7 @@ function PlayerBar() {
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "ghost",
 								size: "icon",
-								className: "text-muted-foreground hover:text-white h-8 w-8",
+								className: "text-muted-foreground hover:text-white h-8 w-8 hover:scale-110 transition-transform",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" })
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Repetir" })] })
@@ -28431,8 +28432,7 @@ function PlayerBar() {
 							max: 100,
 							step: .1,
 							onValueChange: handleSeek,
-							className: "cursor-pointer",
-							disabled: !currentTrack
+							className: "cursor-pointer group"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-xs text-muted-foreground w-10 text-left font-variant-numeric tabular-nums",
@@ -28455,8 +28455,8 @@ function PlayerBar() {
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Fila de Reprodução" })] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 w-32",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+						className: "flex items-center gap-2 w-32 group",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
 							value: [volume],
 							max: 1,
 							step: .01,
@@ -28469,7 +28469,7 @@ function PlayerBar() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white h-8 w-8 ml-2",
+							className: "text-muted-foreground hover:text-white h-8 w-8 ml-2 hover:scale-110 transition-transform",
 							onClick: toggleFullScreen,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "h-4 w-4" })
 						})
@@ -28533,19 +28533,19 @@ function FullScreenPlayer() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "outline",
 								size: "icon",
-								className: "h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10",
+								className: "h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform",
 								onClick: prevTrack,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-10 w-10 text-white" })
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								className: "h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_40px_rgba(212,175,55,0.4)] transition-all hover:scale-105",
+								className: "h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_40px_rgba(30,215,96,0.4)] transition-all hover:scale-105",
 								onClick: togglePlay,
-								children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-14 w-14 fill-background text-background" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-14 w-14 fill-background text-background translate-x-1" })
+								children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-14 w-14 fill-primary-foreground text-primary-foreground" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-14 w-14 fill-primary-foreground text-primary-foreground translate-x-1" })
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 								variant: "outline",
 								size: "icon",
-								className: "h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10",
+								className: "h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform",
 								onClick: nextTrack,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-10 w-10 text-white" })
 							})
@@ -28819,7 +28819,7 @@ function Header() {
 	const navigate = useNavigate();
 	const isSearchPage = useLocation().pathname === "/search";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-		className: "h-16 flex items-center justify-between px-6 sticky top-0 z-10 bg-background/50 backdrop-blur-xl",
+		className: "h-16 flex items-center justify-between px-6 sticky top-0 z-10 bg-background/80 backdrop-blur-xl",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex items-center gap-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -28827,13 +28827,13 @@ function Header() {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					variant: "ghost",
 					size: "icon",
-					className: "rounded-full bg-black/20 hover:bg-black/40 text-white h-8 w-8",
+					className: "rounded-full bg-black/50 hover:bg-black/70 text-white h-8 w-8",
 					onClick: () => navigate(-1),
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "h-5 w-5" })
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					variant: "ghost",
 					size: "icon",
-					className: "rounded-full bg-black/20 hover:bg-black/40 text-white h-8 w-8",
+					className: "rounded-full bg-black/50 hover:bg-black/70 text-white h-8 w-8",
 					onClick: () => navigate(1),
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "h-5 w-5" })
 				})]
@@ -28841,14 +28841,14 @@ function Header() {
 				className: "relative w-[360px] ml-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search$1, { className: "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 					placeholder: "O que você quer ouvir?",
-					className: "pl-10 h-10 rounded-full bg-white/10 border-transparent text-white placeholder:text-muted-foreground focus-visible:ring-offset-0 focus-visible:bg-white/15"
+					className: "pl-10 h-10 rounded-full bg-card border-transparent text-white placeholder:text-muted-foreground focus-visible:ring-offset-0 focus-visible:bg-white/10"
 				})]
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex items-center gap-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 				variant: "ghost",
-				className: "rounded-full h-8 px-3 py-1 bg-black/40 hover:bg-black/60 hover:scale-105 transition-all text-sm font-medium text-white border border-white/5",
+				className: "rounded-full h-8 px-3 py-1 bg-black/50 hover:bg-black/70 hover:scale-105 transition-all text-sm font-medium text-white border border-white/5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-4 w-4 mr-2" }), "Ir.'. Mestre de Harmonia"]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Avatar, {
 				className: "h-9 w-9 border-2 border-primary/20",
@@ -28863,7 +28863,7 @@ function Layout() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sidebar, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "flex-1 flex flex-col relative md:ml-60 h-full overflow-hidden bg-gradient-to-b from-[#121212] to-black",
+				className: "flex-1 flex flex-col relative md:ml-60 h-full overflow-hidden bg-background",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollArea, {
 					className: "flex-1 h-full w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
@@ -28883,7 +28883,7 @@ function RitualCard({ ritual }) {
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		onClick: () => navigate(`/ritual/${ritual.id}`),
-		className: "group relative bg-[#181818] hover:bg-[#282828] p-4 rounded-md transition-all duration-300 cursor-pointer",
+		className: "group relative bg-card hover:bg-white/10 p-4 rounded-md transition-all duration-300 cursor-pointer",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative mb-4 aspect-square shadow-lg rounded-md overflow-hidden bg-zinc-800",
@@ -28895,14 +28895,14 @@ function RitualCard({ ritual }) {
 					className: "absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-2",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						size: "icon",
-						className: "h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-background shadow-xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out",
+						className: "h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out",
 						onClick: handlePlayClick,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-6 w-6 fill-current translate-x-0.5" })
 					})
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-				className: "text-base font-bold text-white truncate mb-1",
+				className: "text-base font-bold text-white truncate mb-1 group-hover:text-primary transition-colors",
 				children: ritual.title
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -29089,7 +29089,7 @@ var Index = () => {
 					className: "text-2xl font-bold text-white tracking-tight",
 					children: "Rituais Recentes"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					className: "text-sm font-medium text-muted-foreground hover:text-white uppercase tracking-wider",
+					className: "text-sm font-medium text-muted-foreground hover:text-primary uppercase tracking-wider transition-colors",
 					children: "Ver tudo"
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -29097,14 +29097,14 @@ var Index = () => {
 				children: recentRituals.map((ritual) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RitualCard, { ritual }, ritual.id))
 			})] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "bg-gradient-to-r from-blue-900/20 to-transparent p-6 -mx-6 md:rounded-xl md:mx-0 border-y md:border border-white/5",
+				className: "bg-gradient-to-r from-primary/10 to-transparent p-6 -mx-6 md:rounded-xl md:mx-0 border-y md:border border-white/5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
 					className: "text-2xl font-bold text-white tracking-tight mb-4 flex items-center gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "bg-primary h-8 w-1 rounded-full block" }), "Recomendado para Aprendiz"]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
 					children: MOCK_RITUALS.filter((r$1) => r$1.degree === "Aprendiz").slice(0, 3).map((ritual) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-4 bg-white/5 hover:bg-white/10 p-2 rounded-md transition-colors cursor-pointer group",
+						className: "flex items-center gap-4 bg-card/50 hover:bg-card p-2 rounded-md transition-colors cursor-pointer group border border-transparent hover:border-white/5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: ritual.cover,
 							className: "h-16 w-16 rounded object-cover shadow-sm",
@@ -29112,7 +29112,7 @@ var Index = () => {
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex-1 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-								className: "font-semibold text-white truncate",
+								className: "font-semibold text-white truncate group-hover:text-primary transition-colors",
 								children: ritual.title
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-muted-foreground line-clamp-2",
@@ -29165,7 +29165,7 @@ function RitualDetail() {
 		className: "pb-32",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-gradient-to-b from-[#404040] to-background p-6 md:p-8 flex flex-col md:flex-row items-end gap-6 h-[300px] md:h-[340px]",
+				className: "bg-gradient-to-b from-zinc-800 to-background p-6 md:p-8 flex flex-col md:flex-row items-end gap-6 h-[300px] md:h-[340px]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "h-[192px] w-[192px] md:h-[232px] md:w-[232px] shadow-2xl shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
@@ -29215,7 +29215,7 @@ function RitualDetail() {
 				className: "px-6 md:px-8 py-6 flex items-center gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					size: "icon",
-					className: "h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-background shadow-lg hover:scale-105 transition-all",
+					className: "h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-all",
 					onClick: handlePlayAll,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-7 w-7 fill-current translate-x-0.5" })
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
@@ -29589,7 +29589,7 @@ function Library() {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TabsTrigger, {
 							value: "local",
-							className: "data-[state=active]:bg-primary data-[state=active]:text-black",
+							className: "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
 							children: [
 								"Locais (",
 								localTracks.length,
@@ -29598,17 +29598,17 @@ function Library() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
 							value: "playlists",
-							className: "data-[state=active]:bg-primary data-[state=active]:text-black",
+							className: "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
 							children: "Playlists"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
 							value: "songs",
-							className: "data-[state=active]:bg-primary data-[state=active]:text-black",
+							className: "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
 							children: "Músicas (Exemplo)"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
 							value: "albums",
-							className: "data-[state=active]:bg-primary data-[state=active]:text-black",
+							className: "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
 							children: "Álbuns"
 						})
 					]
@@ -29617,7 +29617,7 @@ function Library() {
 					value: "local",
 					className: "space-y-6",
 					children: localTracks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-col items-center justify-center py-20 bg-white/5 rounded-lg border border-white/5 border-dashed",
+						className: "flex flex-col items-center justify-center py-20 bg-card rounded-lg border border-border border-dashed",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderDown, { className: "h-16 w-16 mb-4 text-primary opacity-50" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -29698,7 +29698,7 @@ function Library() {
 								children: "12 músicas"
 							})]
 						}), MOCK_PLAYLISTS.map((pl) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-[#181818] p-4 rounded-md hover:bg-[#282828] transition-colors cursor-pointer group",
+							className: "bg-card p-4 rounded-md hover:bg-white/10 transition-colors cursor-pointer group",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "aspect-square bg-zinc-800 rounded-md mb-4 overflow-hidden shadow-lg",
@@ -29709,7 +29709,7 @@ function Library() {
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "font-bold text-white truncate",
+									className: "font-bold text-white truncate group-hover:text-primary transition-colors",
 									children: pl.title
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -29745,7 +29745,7 @@ function Search() {
 			className: "md:hidden relative mb-6",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search$1, { className: "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 				placeholder: "O que você quer ouvir?",
-				className: "pl-10 h-12 rounded bg-white/10 border-transparent text-white placeholder:text-muted-foreground",
+				className: "pl-10 h-12 rounded bg-card border-transparent text-white placeholder:text-muted-foreground focus:ring-primary",
 				value: query,
 				onChange: (e) => setQuery(e.target.value)
 			})]
@@ -29767,7 +29767,7 @@ function Search() {
 					"Instalação"
 				].map((tag, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "aspect-video rounded-md p-4 font-bold text-xl text-white relative overflow-hidden cursor-pointer hover:scale-[1.02] transition-transform",
-					style: { backgroundColor: `hsl(${i * 40}, 70%, 40%)` },
+					style: { backgroundColor: `hsl(141, ${70 - i * 5}%, ${20 + i * 5}%)` },
 					children: [tag, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute -bottom-2 -right-4 bg-black/20 h-20 w-20 rounded-full blur-xl transform rotate-12" })]
 				}, tag))
 			})]
@@ -29779,7 +29779,7 @@ function Search() {
 					className: "text-2xl font-bold text-white",
 					children: "Melhor resultado"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-[#181818] p-6 rounded-lg hover:bg-[#282828] transition-colors group cursor-pointer",
+					className: "bg-card p-6 rounded-lg hover:bg-white/10 transition-colors group cursor-pointer",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: topResult.cover,
@@ -29787,7 +29787,7 @@ function Search() {
 							className: "h-24 w-24 rounded shadow-lg mb-4"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-3xl font-bold text-white mb-1",
+							className: "text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors",
 							children: topResult.title
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -29881,4 +29881,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-ipKxMgfC.js.map
+//# sourceMappingURL=index-BCQKIBL5.js.map

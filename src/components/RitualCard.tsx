@@ -22,7 +22,7 @@ export function RitualCard({ ritual }: RitualCardProps) {
   return (
     <div
       onClick={() => navigate(`/ritual/${ritual.id}`)}
-      className="group relative bg-[#181818] hover:bg-[#282828] p-4 rounded-md transition-all duration-300 cursor-pointer"
+      className="group relative bg-card hover:bg-white/10 p-4 rounded-md transition-all duration-300 cursor-pointer"
     >
       <div className="relative mb-4 aspect-square shadow-lg rounded-md overflow-hidden bg-zinc-800">
         <img
@@ -33,14 +33,14 @@ export function RitualCard({ ritual }: RitualCardProps) {
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-2">
           <Button
             size="icon"
-            className="h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-background shadow-xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out"
+            className="h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out"
             onClick={handlePlayClick}
           >
             <Play className="h-6 w-6 fill-current translate-x-0.5" />
           </Button>
         </div>
       </div>
-      <h3 className="text-base font-bold text-white truncate mb-1">
+      <h3 className="text-base font-bold text-white truncate mb-1 group-hover:text-primary transition-colors">
         {ritual.title}
       </h3>
       <p className="text-sm text-muted-foreground line-clamp-2">

@@ -30,7 +30,7 @@ const Index = () => {
           <h2 className="text-2xl font-bold text-white tracking-tight">
             Rituais Recentes
           </h2>
-          <button className="text-sm font-medium text-muted-foreground hover:text-white uppercase tracking-wider">
+          <button className="text-sm font-medium text-muted-foreground hover:text-primary uppercase tracking-wider transition-colors">
             Ver tudo
           </button>
         </div>
@@ -42,7 +42,7 @@ const Index = () => {
       </section>
 
       {/* Recommended for Degree */}
-      <section className="bg-gradient-to-r from-blue-900/20 to-transparent p-6 -mx-6 md:rounded-xl md:mx-0 border-y md:border border-white/5">
+      <section className="bg-gradient-to-r from-primary/10 to-transparent p-6 -mx-6 md:rounded-xl md:mx-0 border-y md:border border-white/5">
         <h2 className="text-2xl font-bold text-white tracking-tight mb-4 flex items-center gap-3">
           <span className="bg-primary h-8 w-1 rounded-full block"></span>
           Recomendado para Aprendiz
@@ -53,7 +53,7 @@ const Index = () => {
             .map((ritual) => (
               <div
                 key={`rec-${ritual.id}`}
-                className="flex items-center gap-4 bg-white/5 hover:bg-white/10 p-2 rounded-md transition-colors cursor-pointer group"
+                className="flex items-center gap-4 bg-card/50 hover:bg-card p-2 rounded-md transition-colors cursor-pointer group border border-transparent hover:border-white/5"
               >
                 <img
                   src={ritual.cover}
@@ -61,7 +61,7 @@ const Index = () => {
                   alt=""
                 />
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-white truncate">
+                  <h4 className="font-semibold text-white truncate group-hover:text-primary transition-colors">
                     {ritual.title}
                   </h4>
                   <p className="text-xs text-muted-foreground line-clamp-2">

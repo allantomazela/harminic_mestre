@@ -24,7 +24,7 @@ export default function Search() {
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder="O que você quer ouvir?"
-          className="pl-10 h-12 rounded bg-white/10 border-transparent text-white placeholder:text-muted-foreground"
+          className="pl-10 h-12 rounded bg-card border-transparent text-white placeholder:text-muted-foreground focus:ring-primary"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -49,7 +49,9 @@ export default function Search() {
               <div
                 key={tag}
                 className="aspect-video rounded-md p-4 font-bold text-xl text-white relative overflow-hidden cursor-pointer hover:scale-[1.02] transition-transform"
-                style={{ backgroundColor: `hsl(${i * 40}, 70%, 40%)` }}
+                style={{
+                  backgroundColor: `hsl(${141}, ${70 - i * 5}%, ${20 + i * 5}%)`,
+                }} // Green variations
               >
                 {tag}
                 <div className="absolute -bottom-2 -right-4 bg-black/20 h-20 w-20 rounded-full blur-xl transform rotate-12" />
@@ -65,13 +67,13 @@ export default function Search() {
               <h2 className="text-2xl font-bold text-white">
                 Melhor resultado
               </h2>
-              <div className="bg-[#181818] p-6 rounded-lg hover:bg-[#282828] transition-colors group cursor-pointer">
+              <div className="bg-card p-6 rounded-lg hover:bg-white/10 transition-colors group cursor-pointer">
                 <img
                   src={topResult.cover}
                   alt={topResult.title}
                   className="h-24 w-24 rounded shadow-lg mb-4"
                 />
-                <h3 className="text-3xl font-bold text-white mb-1">
+                <h3 className="text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
                   {topResult.title}
                 </h3>
                 <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">

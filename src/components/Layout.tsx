@@ -12,7 +12,7 @@ export default function Layout() {
       <div className="flex h-screen w-full overflow-hidden bg-black text-foreground font-sans selection:bg-primary/30 selection:text-primary-foreground">
         <Sidebar />
 
-        <main className="flex-1 flex flex-col relative md:ml-60 h-full overflow-hidden bg-gradient-to-b from-[#121212] to-black">
+        <main className="flex-1 flex flex-col relative md:ml-60 h-full overflow-hidden bg-background">
           <Header />
           <ScrollArea className="flex-1 h-full w-full">
             <Outlet />

@@ -27,25 +27,25 @@ export default function Library() {
         <TabsList className="bg-white/5 border border-white/5 text-white">
           <TabsTrigger
             value="local"
-            className="data-[state=active]:bg-primary data-[state=active]:text-black"
+            className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
           >
             Locais ({localTracks.length})
           </TabsTrigger>
           <TabsTrigger
             value="playlists"
-            className="data-[state=active]:bg-primary data-[state=active]:text-black"
+            className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
           >
             Playlists
           </TabsTrigger>
           <TabsTrigger
             value="songs"
-            className="data-[state=active]:bg-primary data-[state=active]:text-black"
+            className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
           >
             Músicas (Exemplo)
           </TabsTrigger>
           <TabsTrigger
             value="albums"
-            className="data-[state=active]:bg-primary data-[state=active]:text-black"
+            className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
           >
             Álbuns
           </TabsTrigger>
@@ -53,7 +53,7 @@ export default function Library() {
 
         <TabsContent value="local" className="space-y-6">
           {localTracks.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 bg-white/5 rounded-lg border border-white/5 border-dashed">
+            <div className="flex flex-col items-center justify-center py-20 bg-card rounded-lg border border-border border-dashed">
               <FolderDown className="h-16 w-16 mb-4 text-primary opacity-50" />
               <h3 className="text-xl font-bold text-white mb-2">
                 Sua biblioteca local está vazia
@@ -105,7 +105,7 @@ export default function Library() {
             {MOCK_PLAYLISTS.map((pl) => (
               <div
                 key={pl.id}
-                className="bg-[#181818] p-4 rounded-md hover:bg-[#282828] transition-colors cursor-pointer group"
+                className="bg-card p-4 rounded-md hover:bg-white/10 transition-colors cursor-pointer group"
               >
                 <div className="aspect-square bg-zinc-800 rounded-md mb-4 overflow-hidden shadow-lg">
                   <img
@@ -114,7 +114,9 @@ export default function Library() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <h3 className="font-bold text-white truncate">{pl.title}</h3>
+                <h3 className="font-bold text-white truncate group-hover:text-primary transition-colors">
+                  {pl.title}
+                </h3>
                 <p className="text-sm text-muted-foreground line-clamp-2">
                   {pl.description}
                 </p>

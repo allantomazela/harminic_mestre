@@ -43,7 +43,7 @@ export default function RitualDetail() {
   return (
     <div className="pb-32">
       {/* Hero Section */}
-      <div className="bg-gradient-to-b from-[#404040] to-background p-6 md:p-8 flex flex-col md:flex-row items-end gap-6 h-[300px] md:h-[340px]">
+      <div className="bg-gradient-to-b from-zinc-800 to-background p-6 md:p-8 flex flex-col md:flex-row items-end gap-6 h-[300px] md:h-[340px]">
         <div className="h-[192px] w-[192px] md:h-[232px] md:w-[232px] shadow-2xl shrink-0">
           <img
             src={ritual.cover}
@@ -79,7 +79,7 @@ export default function RitualDetail() {
       <div className="px-6 md:px-8 py-6 flex items-center gap-4">
         <Button
           size="icon"
-          className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-background shadow-lg hover:scale-105 transition-all"
+          className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-all"
           onClick={handlePlayAll}
         >
           <Play className="h-7 w-7 fill-current translate-x-0.5" />

@@ -73,27 +73,27 @@ export function FullScreenPlayer() {
           <Button
             variant="outline"
             size="icon"
-            className="h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10"
+            className="h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform"
             onClick={prevTrack}
           >
             <SkipBack className="h-10 w-10 text-white" />
           </Button>
 
           <Button
-            className="h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_40px_rgba(212,175,55,0.4)] transition-all hover:scale-105"
+            className="h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_40px_rgba(30,215,96,0.4)] transition-all hover:scale-105"
             onClick={togglePlay}
           >
             {isPlaying ? (
-              <Pause className="h-14 w-14 fill-background text-background" />
+              <Pause className="h-14 w-14 fill-primary-foreground text-primary-foreground" />
             ) : (
-              <Play className="h-14 w-14 fill-background text-background translate-x-1" />
+              <Play className="h-14 w-14 fill-primary-foreground text-primary-foreground translate-x-1" />
             )}
           </Button>
 
           <Button
             variant="outline"
             size="icon"
-            className="h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10"
+            className="h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform"
             onClick={nextTrack}
           >
             <SkipForward className="h-10 w-10 text-white" />

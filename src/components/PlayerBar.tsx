@@ -47,7 +47,7 @@ export function PlayerBar() {
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-[90px] bg-[#181818] border-t border-[#282828] px-4 flex items-center justify-between z-50">
+    <div className="fixed bottom-0 left-0 right-0 h-[90px] bg-card border-t border-border px-4 flex items-center justify-between z-50">
       {/* Track Info */}
       <div className="flex items-center gap-4 w-[30%] min-w-[200px]">
         {currentTrack ? (
@@ -58,7 +58,7 @@ export function PlayerBar() {
               className="h-14 w-14 rounded shadow-md object-cover"
             />
             <div className="flex flex-col overflow-hidden">
-              <span className="text-sm font-semibold text-white truncate hover:underline cursor-pointer">
+              <span className="text-sm font-semibold text-white truncate hover:underline cursor-pointer hover:text-primary transition-colors">
                 {currentTrack.title}
               </span>
               <span className="text-xs text-muted-foreground truncate hover:text-white cursor-pointer transition-colors">
@@ -85,7 +85,7 @@ export function PlayerBar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-muted-foreground hover:text-white h-8 w-8"
+                className="text-muted-foreground hover:text-white h-8 w-8 hover:scale-110 transition-transform"
               >
                 <Shuffle className="h-4 w-4" />
               </Button>
@@ -96,7 +96,7 @@ export function PlayerBar() {
           <Button
             variant="ghost"
             size="icon"
-            className="text-muted-foreground hover:text-white"
+            className="text-muted-foreground hover:text-white hover:scale-110 transition-transform"
             onClick={prevTrack}
             disabled={!currentTrack}
           >
@@ -105,21 +105,21 @@ export function PlayerBar() {
 
           <Button
             size="icon"
-            className="h-8 w-8 rounded-full bg-white text-black hover:scale-105 transition-transform hover:bg-white"
+            className="h-8 w-8 rounded-full bg-primary text-primary-foreground hover:scale-105 transition-transform hover:bg-primary/90 shadow-md"
             onClick={togglePlay}
             disabled={!currentTrack}
           >
             {isPlaying ? (
-              <Pause className="h-4 w-4 fill-black" />
+              <Pause className="h-4 w-4 fill-current" />
             ) : (
-              <Play className="h-4 w-4 fill-black translate-x-0.5" />
+              <Play className="h-4 w-4 fill-current translate-x-0.5" />
             )}
           </Button>
 
           <Button
             variant="ghost"
             size="icon"
-            className="text-muted-foreground hover:text-white"
+            className="text-muted-foreground hover:text-white hover:scale-110 transition-transform"
             onClick={nextTrack}
             disabled={!currentTrack}
           >
@@ -131,7 +131,7 @@ export function PlayerBar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-muted-foreground hover:text-white h-8 w-8"
+                className="text-muted-foreground hover:text-white h-8 w-8 hover:scale-110 transition-transform"
               >
                 <Repeat className="h-4 w-4" />
               </Button>
@@ -149,8 +149,7 @@ export function PlayerBar() {
             max={100}
             step={0.1}
             onValueChange={handleSeek}
-            className="cursor-pointer"
-            disabled={!currentTrack}
+            className="cursor-pointer group"
           />
           <span className="text-xs text-muted-foreground w-10 text-left font-variant-numeric tabular-nums">
             {formatTime(duration)}
@@ -174,8 +173,8 @@ export function PlayerBar() {
           <TooltipContent>Fila de Reprodução</TooltipContent>
         </Tooltip>
 
-        <div className="flex items-center gap-2 w-32">
-          <Volume2 className="h-4 w-4 text-muted-foreground" />
+        <div className="flex items-center gap-2 w-32 group">
+          <Volume2 className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
           <Slider
             value={[volume]}
             max={1}
@@ -190,7 +189,7 @@ export function PlayerBar() {
             <Button
               variant="ghost"
               size="icon"
-              className="text-muted-foreground hover:text-white h-8 w-8 ml-2"
+              className="text-muted-foreground hover:text-white h-8 w-8 ml-2 hover:scale-110 transition-transform"
               onClick={toggleFullScreen}
             >
               <Maximize2 className="h-4 w-4" />
