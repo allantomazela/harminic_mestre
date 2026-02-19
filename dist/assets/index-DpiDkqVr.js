@@ -27707,20 +27707,23 @@ function ImportWizard() {
 			asChild: true,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 				variant: "ghost",
-				className: "w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-5 w-5" }), "Importar Música"]
+				className: "w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors group",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-5 w-5 group-hover:text-primary transition-colors" }), "Importar Música"]
 			})
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-			className: "sm:max-w-[600px] bg-card border-border text-white",
+			className: "sm:max-w-[600px] bg-black border-zinc-800 text-white [&>button]:text-zinc-500 [&>button:hover]:text-primary shadow-2xl",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, { children: "Importar Músicas Locais" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
-					className: "text-muted-foreground",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
+					className: "text-xl font-bold tracking-tight",
+					children: "Importar Músicas Locais"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
+					className: "text-zinc-400",
 					children: "Selecione arquivos de áudio do seu computador para adicionar à biblioteca."
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-4 py-4",
+					className: "space-y-6 py-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:bg-white/5 transition-colors cursor-pointer group",
+						className: "border-2 border-dashed border-zinc-800 rounded-xl p-8 text-center hover:bg-zinc-900/40 hover:border-primary/50 transition-all duration-300 cursor-pointer group",
 						onClick: () => fileInputRef.current?.click(),
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 							ref: fileInputRef,
@@ -27730,94 +27733,99 @@ function ImportWizard() {
 							className: "hidden",
 							onChange: handleFileSelect
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col items-center gap-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/40 transition-colors",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-6 w-6 text-primary" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-sm font-medium",
+							className: "flex flex-col items-center gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-14 w-14 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300 shadow-inner",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-7 w-7 text-primary group-hover:scale-110 transition-transform duration-300" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm font-semibold text-white group-hover:text-primary transition-colors",
 									children: "Clique para selecionar arquivos"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-muted-foreground",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs text-zinc-500",
 									children: "MP3, WAV, OGG suportados"
-								})
-							]
+								})]
+							})]
 						})]
 					}), items.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollArea, {
 						className: "h-[300px] pr-4",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "space-y-3",
 							children: items.map((item, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "bg-white/5 rounded p-3 flex items-start gap-3 group",
+								className: "bg-zinc-900/60 border border-white/5 rounded-lg p-4 flex items-start gap-4 group hover:border-white/10 transition-colors",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-10 w-10 rounded bg-zinc-800 flex items-center justify-center shrink-0",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "h-5 w-5 text-muted-foreground" })
+									className: "h-10 w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-white/5",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "h-5 w-5 text-primary" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex-1 space-y-2 min-w-0",
+									className: "flex-1 space-y-3 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between",
+										className: "flex items-center justify-between gap-4",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-sm font-medium truncate pr-2",
+											className: "text-sm font-medium truncate text-zinc-100",
 											title: item.file.name,
 											children: item.file.name
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 											variant: "ghost",
 											size: "icon",
-											className: "h-6 w-6 text-muted-foreground hover:text-red-400",
+											className: "h-7 w-7 text-primary hover:text-primary/80 hover:bg-zinc-800 rounded-full transition-colors",
 											onClick: () => handleRemove(idx),
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "grid grid-cols-2 gap-2",
+										className: "grid grid-cols-2 gap-3",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-1",
+											className: "space-y-1.5",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-												className: "text-[10px] text-muted-foreground uppercase",
+												className: "text-[10px] text-zinc-500 font-bold tracking-wider uppercase",
 												children: "Artista"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 												value: item.artist,
 												onChange: (e) => updateItem(idx, "artist", e.target.value),
-												className: "h-7 text-xs bg-black/20 border-transparent focus-visible:bg-black/40"
+												className: "h-8 text-xs bg-black border-zinc-800 focus-visible:ring-primary focus-visible:border-primary/50 text-white placeholder:text-zinc-600"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-1",
+											className: "space-y-1.5",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-												className: "text-[10px] text-muted-foreground uppercase",
+												className: "text-[10px] text-zinc-500 font-bold tracking-wider uppercase",
 												children: "Momento"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
 												value: item.moment,
 												onValueChange: (val) => updateItem(idx, "moment", val),
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
-													className: "h-7 text-xs bg-black/20 border-transparent focus:bg-black/40",
+													className: "h-8 text-xs bg-black border-zinc-800 focus:ring-primary focus:border-primary/50 text-white [&>svg]:text-primary [&>svg]:opacity-100",
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione" })
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, {
-													className: "bg-card border-border text-white",
+													className: "bg-black border-zinc-800 text-white",
 													children: [
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Geral",
+															className: "focus:bg-primary focus:text-black cursor-pointer",
 															children: "Geral"
 														}),
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Abertura",
+															className: "focus:bg-primary focus:text-black cursor-pointer",
 															children: "Abertura"
 														}),
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Entrada",
+															className: "focus:bg-primary focus:text-black cursor-pointer",
 															children: "Entrada"
 														}),
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Circulação",
+															className: "focus:bg-primary focus:text-black cursor-pointer",
 															children: "Circulação"
 														}),
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Encerramento",
+															className: "focus:bg-primary focus:text-black cursor-pointer",
 															children: "Encerramento"
 														}),
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
 															value: "Banquete",
+															className: "focus:bg-primary focus:text-black cursor-pointer",
 															children: "Banquete"
 														})
 													]
@@ -27830,17 +27838,20 @@ function ImportWizard() {
 						})
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					variant: "outline",
-					onClick: () => setOpen(false),
-					className: "border-white/10 text-white hover:bg-white/10 hover:text-white",
-					children: "Cancelar"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					onClick: handleImport,
-					disabled: items.length === 0 || isImporting,
-					className: "bg-primary text-primary-foreground hover:bg-primary/90",
-					children: isImporting ? "Importando..." : `Importar ${items.length} músicas`
-				})] })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
+					className: "gap-2 sm:gap-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: "ghost",
+						onClick: () => setOpen(false),
+						className: "text-zinc-400 hover:text-white hover:bg-zinc-900",
+						children: "Cancelar"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						onClick: handleImport,
+						disabled: items.length === 0 || isImporting,
+						className: "bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)]",
+						children: isImporting ? "Importando..." : `Importar ${items.length} músicas`
+					})]
+				})
 			]
 		})]
 	});
@@ -30100,4 +30111,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-Dom7EE5g.js.map
+//# sourceMappingURL=index-DpiDkqVr.js.map

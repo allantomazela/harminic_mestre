@@ -84,24 +84,26 @@ export function ImportWizard() {
       <DialogTrigger asChild>
         <Button
           variant="ghost"
-          className="w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white"
+          className="w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors group"
         >
-          <Upload className="h-5 w-5" />
+          <Upload className="h-5 w-5 group-hover:text-primary transition-colors" />
           Importar Música
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] bg-card border-border text-white">
+      <DialogContent className="sm:max-w-[600px] bg-black border-zinc-800 text-white [&>button]:text-zinc-500 [&>button:hover]:text-primary shadow-2xl">
         <DialogHeader>
-          <DialogTitle>Importar Músicas Locais</DialogTitle>
-          <DialogDescription className="text-muted-foreground">
+          <DialogTitle className="text-xl font-bold tracking-tight">
+            Importar Músicas Locais
+          </DialogTitle>
+          <DialogDescription className="text-zinc-400">
             Selecione arquivos de áudio do seu computador para adicionar à
             biblioteca.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
+        <div className="space-y-6 py-4">
           <div
-            className="border-2 border-dashed border-white/10 rounded-lg p-8 text-center hover:bg-white/5 transition-colors cursor-pointer group"
+            className="border-2 border-dashed border-zinc-800 rounded-xl p-8 text-center hover:bg-zinc-900/40 hover:border-primary/50 transition-all duration-300 cursor-pointer group"
             onClick={() => fileInputRef.current?.click()}
           >
             <Input
@@ -112,16 +114,18 @@ export function ImportWizard() {
               className="hidden"
               onChange={handleFileSelect}
             />
-            <div className="flex flex-col items-center gap-2">
-              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/40 transition-colors">
-                <Plus className="h-6 w-6 text-primary" />
+            <div className="flex flex-col items-center gap-3">
+              <div className="h-14 w-14 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300 shadow-inner">
+                <Plus className="h-7 w-7 text-primary group-hover:scale-110 transition-transform duration-300" />
               </div>
-              <p className="text-sm font-medium">
-                Clique para selecionar arquivos
-              </p>
-              <p className="text-xs text-muted-foreground">
-                MP3, WAV, OGG suportados
-              </p>
+              <div className="space-y-1">
+                <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">
+                  Clique para selecionar arquivos
+                </p>
+                <p className="text-xs text-zinc-500">
+                  MP3, WAV, OGG suportados
+                </p>
+              </div>
             </div>
           </div>
 
@@ -131,16 +135,16 @@ export function ImportWizard() {
                 {items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="bg-white/5 rounded p-3 flex items-start gap-3 group"
+                    className="bg-zinc-900/60 border border-white/5 rounded-lg p-4 flex items-start gap-4 group hover:border-white/10 transition-colors"
                   >
-                    <div className="h-10 w-10 rounded bg-zinc-800 flex items-center justify-center shrink-0">
-                      <Music className="h-5 w-5 text-muted-foreground" />
+                    <div className="h-10 w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-white/5">
+                      <Music className="h-5 w-5 text-primary" />
                     </div>
 
-                    <div className="flex-1 space-y-2 min-w-0">
-                      <div className="flex items-center justify-between">
+                    <div className="flex-1 space-y-3 min-w-0">
+                      <div className="flex items-center justify-between gap-4">
                         <p
-                          className="text-sm font-medium truncate pr-2"
+                          className="text-sm font-medium truncate text-zinc-100"
                           title={item.file.name}
                         >
                           {item.file.name}
@@ -148,16 +152,16 @@ export function ImportWizard() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6 text-muted-foreground hover:text-red-400"
+                          className="h-7 w-7 text-primary hover:text-primary/80 hover:bg-zinc-800 rounded-full transition-colors"
                           onClick={() => handleRemove(idx)}
                         >
                           <X className="h-4 w-4" />
                         </Button>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="space-y-1">
-                          <Label className="text-[10px] text-muted-foreground uppercase">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase">
                             Artista
                           </Label>
                           <Input
@@ -165,11 +169,11 @@ export function ImportWizard() {
                             onChange={(e) =>
                               updateItem(idx, 'artist', e.target.value)
                             }
-                            className="h-7 text-xs bg-black/20 border-transparent focus-visible:bg-black/40"
+                            className="h-8 text-xs bg-black border-zinc-800 focus-visible:ring-primary focus-visible:border-primary/50 text-white placeholder:text-zinc-600"
                           />
                         </div>
-                        <div className="space-y-1">
-                          <Label className="text-[10px] text-muted-foreground uppercase">
+                        <div className="space-y-1.5">
+                          <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase">
                             Momento
                           </Label>
                           <Select
@@ -178,20 +182,46 @@ export function ImportWizard() {
                               updateItem(idx, 'moment', val)
                             }
                           >
-                            <SelectTrigger className="h-7 text-xs bg-black/20 border-transparent focus:bg-black/40">
+                            <SelectTrigger className="h-8 text-xs bg-black border-zinc-800 focus:ring-primary focus:border-primary/50 text-white [&>svg]:text-primary [&>svg]:opacity-100">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
-                            <SelectContent className="bg-card border-border text-white">
-                              <SelectItem value="Geral">Geral</SelectItem>
-                              <SelectItem value="Abertura">Abertura</SelectItem>
-                              <SelectItem value="Entrada">Entrada</SelectItem>
-                              <SelectItem value="Circulação">
+                            <SelectContent className="bg-black border-zinc-800 text-white">
+                              <SelectItem
+                                value="Geral"
+                                className="focus:bg-primary focus:text-black cursor-pointer"
+                              >
+                                Geral
+                              </SelectItem>
+                              <SelectItem
+                                value="Abertura"
+                                className="focus:bg-primary focus:text-black cursor-pointer"
+                              >
+                                Abertura
+                              </SelectItem>
+                              <SelectItem
+                                value="Entrada"
+                                className="focus:bg-primary focus:text-black cursor-pointer"
+                              >
+                                Entrada
+                              </SelectItem>
+                              <SelectItem
+                                value="Circulação"
+                                className="focus:bg-primary focus:text-black cursor-pointer"
+                              >
                                 Circulação
                               </SelectItem>
-                              <SelectItem value="Encerramento">
+                              <SelectItem
+                                value="Encerramento"
+                                className="focus:bg-primary focus:text-black cursor-pointer"
+                              >
                                 Encerramento
                               </SelectItem>
-                              <SelectItem value="Banquete">Banquete</SelectItem>
+                              <SelectItem
+                                value="Banquete"
+                                className="focus:bg-primary focus:text-black cursor-pointer"
+                              >
+                                Banquete
+                              </SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
@@ -204,18 +234,18 @@ export function ImportWizard() {
           )}
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="gap-2 sm:gap-0">
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => setOpen(false)}
-            className="border-white/10 text-white hover:bg-white/10 hover:text-white"
+            className="text-zinc-400 hover:text-white hover:bg-zinc-900"
           >
             Cancelar
           </Button>
           <Button
             onClick={handleImport}
             disabled={items.length === 0 || isImporting}
-            className="bg-primary text-primary-foreground hover:bg-primary/90"
+            className="bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)]"
           >
             {isImporting ? 'Importando...' : `Importar ${items.length} músicas`}
           </Button>
