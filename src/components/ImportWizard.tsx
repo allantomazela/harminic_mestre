@@ -90,9 +90,18 @@ export function ImportWizard() {
           Importar Música
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] bg-black border-zinc-800 text-white [&>button]:text-zinc-500 [&>button:hover]:text-primary shadow-2xl">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold tracking-tight">
+      {/* 
+        Responsive DialogContent:
+        - w-[95vw] for mobile width
+        - sm:max-w-[600px] for desktop constraint
+        - max-h-[90vh] to fit in viewport
+        - flex flex-col to manage internal layout
+        - p-0 gap-0 to remove default padding/gaps and handle them in sections
+      */}
+      <DialogContent className="w-[95vw] sm:max-w-[600px] max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden">
+        {/* Fixed Header */}
+        <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800/50 shrink-0 bg-black z-10">
+          <DialogTitle className="text-xl font-bold tracking-tight pr-6">
             Importar Músicas Locais
           </DialogTitle>
           <DialogDescription className="text-zinc-400">
@@ -101,44 +110,47 @@ export function ImportWizard() {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-6 py-4">
-          <div
-            className="border-2 border-dashed border-zinc-800 rounded-xl p-8 text-center hover:bg-zinc-900/40 hover:border-primary/50 transition-all duration-300 cursor-pointer group"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Input
-              ref={fileInputRef}
-              type="file"
-              accept="audio/*"
-              multiple
-              className="hidden"
-              onChange={handleFileSelect}
-            />
-            <div className="flex flex-col items-center gap-3">
-              <div className="h-14 w-14 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300 shadow-inner">
-                <Plus className="h-7 w-7 text-primary group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">
-                  Clique para selecionar arquivos
-                </p>
-                <p className="text-xs text-zinc-500">
-                  MP3, WAV, OGG suportados
-                </p>
+        {/* Scrollable Content Area - Fits available space */}
+        <ScrollArea className="flex-1 w-full min-h-0">
+          <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
+            {/* Upload Area - Responsive padding and sizing */}
+            <div
+              className="border-2 border-dashed border-zinc-800 rounded-xl p-6 sm:p-8 text-center hover:bg-zinc-900/40 hover:border-primary/50 transition-all duration-300 cursor-pointer group"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <Input
+                ref={fileInputRef}
+                type="file"
+                accept="audio/*"
+                multiple
+                className="hidden"
+                onChange={handleFileSelect}
+              />
+              <div className="flex flex-col items-center gap-3">
+                <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300 shadow-inner">
+                  <Plus className="h-6 w-6 sm:h-7 sm:w-7 text-primary group-hover:scale-110 transition-transform duration-300" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">
+                    Clique para selecionar arquivos
+                  </p>
+                  <p className="text-xs text-zinc-500">
+                    MP3, WAV, OGG suportados
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
 
-          {items.length > 0 && (
-            <ScrollArea className="h-[300px] pr-4">
+            {/* Items List */}
+            {items.length > 0 && (
               <div className="space-y-3">
                 {items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="bg-zinc-900/60 border border-white/5 rounded-lg p-4 flex items-start gap-4 group hover:border-white/10 transition-colors"
+                    className="bg-zinc-900/60 border border-white/5 rounded-lg p-3 sm:p-4 flex items-start gap-3 sm:gap-4 group hover:border-white/10 transition-colors"
                   >
-                    <div className="h-10 w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-white/5">
-                      <Music className="h-5 w-5 text-primary" />
+                    <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-white/5 mt-0.5">
+                      <Music className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                     </div>
 
                     <div className="flex-1 space-y-3 min-w-0">
@@ -152,14 +164,15 @@ export function ImportWizard() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 text-primary hover:text-primary/80 hover:bg-zinc-800 rounded-full transition-colors"
+                          className="h-7 w-7 text-primary hover:text-primary/80 hover:bg-zinc-800 rounded-full transition-colors shrink-0"
                           onClick={() => handleRemove(idx)}
                         >
                           <X className="h-4 w-4" />
                         </Button>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3">
+                      {/* Responsive Inputs Grid - 1 col on mobile, 2 on desktop */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                           <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase">
                             Artista
@@ -185,7 +198,7 @@ export function ImportWizard() {
                             <SelectTrigger className="h-8 text-xs bg-black border-zinc-800 focus:ring-primary focus:border-primary/50 text-white [&>svg]:text-primary [&>svg]:opacity-100">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
-                            <SelectContent className="bg-black border-zinc-800 text-white">
+                            <SelectContent className="bg-black border-zinc-800 text-white z-[60]">
                               <SelectItem
                                 value="Geral"
                                 className="focus:bg-primary focus:text-black cursor-pointer"
@@ -230,22 +243,23 @@ export function ImportWizard() {
                   </div>
                 ))}
               </div>
-            </ScrollArea>
-          )}
-        </div>
+            )}
+          </div>
+        </ScrollArea>
 
-        <DialogFooter className="gap-2 sm:gap-0">
+        {/* Fixed Footer */}
+        <DialogFooter className="p-4 sm:p-6 border-t border-zinc-800/50 bg-black shrink-0 gap-3 sm:gap-2">
           <Button
             variant="ghost"
             onClick={() => setOpen(false)}
-            className="text-zinc-400 hover:text-white hover:bg-zinc-900"
+            className="text-zinc-400 hover:text-white hover:bg-zinc-900 w-full sm:w-auto"
           >
             Cancelar
           </Button>
           <Button
             onClick={handleImport}
             disabled={items.length === 0 || isImporting}
-            className="bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)]"
+            className="bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)] w-full sm:w-auto"
           >
             {isImporting ? 'Importando...' : `Importar ${items.length} músicas`}
           </Button>
