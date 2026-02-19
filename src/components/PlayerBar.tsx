@@ -1,14 +1,24 @@
-import { usePlayer } from '@/contexts/PlayerContext';
-import { Slider } from '@/components/ui/slider';
-import { Button } from '@/components/ui/button';
-import { Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, Volume2, ListMusic, Maximize2 } from 'lucide-react';
-import { formatTime } from '@/lib/mock-data';
-import { cn } from '@/lib/utils';
+import { usePlayer } from '@/contexts/PlayerContext'
+import { Slider } from '@/components/ui/slider'
+import { Button } from '@/components/ui/button'
+import {
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Shuffle,
+  Repeat,
+  Volume2,
+  ListMusic,
+  Maximize2,
+} from 'lucide-react'
+import { formatTime } from '@/lib/mock-data'
+import { cn } from '@/lib/utils'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from '@/components/ui/tooltip'
 
 export function PlayerBar() {
   const {
@@ -22,19 +32,19 @@ export function PlayerBar() {
     duration,
     volume,
     setVolume,
-    toggleFullScreen
-  } = usePlayer();
+    toggleFullScreen,
+  } = usePlayer()
 
-  const progress = duration ? (currentTime / duration) * 100 : 0;
+  const progress = duration ? (currentTime / duration) * 100 : 0
 
   const handleSeek = (value: number[]) => {
-    const newTime = (value[0] / 100) * duration;
-    seek(newTime);
-  };
+    const newTime = (value[0] / 100) * duration
+    seek(newTime)
+  }
 
   const handleVolume = (value: number[]) => {
-    setVolume(value[0]);
-  };
+    setVolume(value[0])
+  }
 
   return (
     <div className="fixed bottom-0 left-0 right-0 h-[90px] bg-[#181818] border-t border-[#282828] px-4 flex items-center justify-between z-50">
@@ -72,16 +82,20 @@ export function PlayerBar() {
         <div className="flex items-center gap-4">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white h-8 w-8">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-muted-foreground hover:text-white h-8 w-8"
+              >
                 <Shuffle className="h-4 w-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>Ordem Aleatória</TooltipContent>
           </Tooltip>
 
-          <Button 
-            variant="ghost" 
-            size="icon" 
+          <Button
+            variant="ghost"
+            size="icon"
             className="text-muted-foreground hover:text-white"
             onClick={prevTrack}
             disabled={!currentTrack}
@@ -102,9 +116,9 @@ export function PlayerBar() {
             )}
           </Button>
 
-          <Button 
-            variant="ghost" 
-            size="icon" 
+          <Button
+            variant="ghost"
+            size="icon"
             className="text-muted-foreground hover:text-white"
             onClick={nextTrack}
             disabled={!currentTrack}
@@ -114,7 +128,11 @@ export function PlayerBar() {
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white h-8 w-8">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-muted-foreground hover:text-white h-8 w-8"
+              >
                 <Repeat className="h-4 w-4" />
               </Button>
             </TooltipTrigger>
@@ -143,14 +161,19 @@ export function PlayerBar() {
       {/* Extra Controls */}
       <div className="flex items-center justify-end gap-3 w-[30%] min-w-[200px]">
         <Tooltip>
-           <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white h-8 w-8" onClick={() => {}}>
-                <ListMusic className="h-4 w-4" />
-              </Button>
-           </TooltipTrigger>
-           <TooltipContent>Fila de Reprodução</TooltipContent>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-muted-foreground hover:text-white h-8 w-8"
+              onClick={() => {}}
+            >
+              <ListMusic className="h-4 w-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Fila de Reprodução</TooltipContent>
         </Tooltip>
-        
+
         <div className="flex items-center gap-2 w-32">
           <Volume2 className="h-4 w-4 text-muted-foreground" />
           <Slider
@@ -163,19 +186,19 @@ export function PlayerBar() {
         </div>
 
         <Tooltip>
-           <TooltipTrigger asChild>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-muted-foreground hover:text-white h-8 w-8 ml-2"
-                onClick={toggleFullScreen}
-              >
-                <Maximize2 className="h-4 w-4" />
-              </Button>
-           </TooltipTrigger>
-           <TooltipContent>Modo Ritual (Tela Cheia)</TooltipContent>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-muted-foreground hover:text-white h-8 w-8 ml-2"
+              onClick={toggleFullScreen}
+            >
+              <Maximize2 className="h-4 w-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Modo Ritual (Tela Cheia)</TooltipContent>
         </Tooltip>
       </div>
     </div>
-  );
+  )
 }

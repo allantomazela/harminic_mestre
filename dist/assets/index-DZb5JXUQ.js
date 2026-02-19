@@ -23864,29 +23864,45 @@ const PlayerProvider = ({ children }) => {
 	const [volume, setVolumeState] = (0, import_react.useState)(.8);
 	const [isFullScreen, setIsFullScreen] = (0, import_react.useState)(false);
 	const audioRef = (0, import_react.useRef)(null);
+	const nextTrackRef = (0, import_react.useRef)(() => {});
 	(0, import_react.useEffect)(() => {
 		audioRef.current = new Audio();
 		audioRef.current.volume = volume;
 		const audio = audioRef.current;
 		const updateTime = () => setCurrentTime(audio.currentTime);
 		const updateDuration = () => setDuration(audio.duration || 0);
-		const handleEnded = () => nextTrack();
+		const handleEnded = () => nextTrackRef.current();
+		const handleError = (e) => {
+			console.error("Audio error:", e);
+			setIsPlaying(false);
+			if (audio.src) toast.error("Erro ao carregar o áudio. Verifique sua conexão.");
+		};
 		audio.addEventListener("timeupdate", updateTime);
 		audio.addEventListener("loadedmetadata", updateDuration);
 		audio.addEventListener("ended", handleEnded);
+		audio.addEventListener("error", handleError);
 		return () => {
 			audio.removeEventListener("timeupdate", updateTime);
 			audio.removeEventListener("loadedmetadata", updateDuration);
 			audio.removeEventListener("ended", handleEnded);
+			audio.removeEventListener("error", handleError);
 			audio.pause();
+			audio.src = "";
 		};
 	}, []);
 	(0, import_react.useEffect)(() => {
-		if (audioRef.current) if (isPlaying) audioRef.current.play().catch((e) => {
-			console.error("Playback failed", e);
-			setIsPlaying(false);
-		});
-		else audioRef.current.pause();
+		const audio = audioRef.current;
+		if (audio) if (isPlaying) {
+			if (audio.src) {
+				const playPromise = audio.play();
+				if (playPromise !== void 0) playPromise.catch((error) => {
+					if (error.name !== "AbortError") {
+						console.error("Playback failed", error);
+						setIsPlaying(false);
+					}
+				});
+			}
+		} else audio.pause();
 	}, [isPlaying, currentTrack]);
 	(0, import_react.useEffect)(() => {
 		if (audioRef.current) audioRef.current.volume = volume;
@@ -23902,6 +23918,7 @@ const PlayerProvider = ({ children }) => {
 		setIsPlaying(true);
 	};
 	const togglePlay = () => {
+		if (!currentTrack) return;
 		setIsPlaying(!isPlaying);
 	};
 	const nextTrack = () => {
@@ -23913,6 +23930,9 @@ const PlayerProvider = ({ children }) => {
 			if (audioRef.current) audioRef.current.currentTime = 0;
 		}
 	};
+	(0, import_react.useEffect)(() => {
+		nextTrackRef.current = nextTrack;
+	}, [nextTrack]);
 	const prevTrack = () => {
 		if (!currentTrack || queue.length === 0) return;
 		const currentIndex = queue.findIndex((t) => t.id === currentTrack.id);
@@ -25390,7 +25410,7 @@ var generateTracks = (count$2, prefix) => {
 		artist: "Orquestra Maçônica",
 		album: "Harmonia Sagrada Vol. 1",
 		duration: 180 + Math.floor(Math.random() * 120),
-		cover: `https://img.usecurling.com/i?q=classical%20music&color=gradient&shape=fill&seed=${i}`,
+		cover: `https://img.usecurling.com/p/300/300?q=classical%20instrument%20${i}`,
 		url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
 		type: i % 3 === 0 ? "loop" : "one-shot",
 		moment: i === 0 ? "Abertura" : i === 1 ? "Entrada do Pavilhão" : i === count$2 - 1 ? "Encerramento" : "Circulação"
@@ -26350,7 +26370,8 @@ function RitualDetail() {
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-4 w-4" }),
 										" ",
 										formatTime(ritual.totalDuration),
-										" aprox."
+										" ",
+										"aprox."
 									]
 								})
 							]
@@ -26948,4 +26969,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-XnFO8zCv.js.map
+//# sourceMappingURL=index-DZb5JXUQ.js.map

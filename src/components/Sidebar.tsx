@@ -1,8 +1,16 @@
-import { NavLink } from 'react-router-dom';
-import { Home, Search, Library, PlusCircle, Compass, Scroll, Star } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
+import { NavLink } from 'react-router-dom'
+import {
+  Home,
+  Search,
+  Library,
+  PlusCircle,
+  Compass,
+  Scroll,
+  Star,
+} from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { Separator } from '@/components/ui/separator'
 
 export function Sidebar() {
   return (
@@ -14,16 +22,16 @@ export function Sidebar() {
             Harmonia
           </h1>
         </div>
-        
+
         <div className="space-y-1">
           <NavLink
             to="/"
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors',
                 isActive
-                  ? "bg-accent text-white"
-                  : "text-muted-foreground hover:text-white hover:bg-white/5"
+                  ? 'bg-accent text-white'
+                  : 'text-muted-foreground hover:text-white hover:bg-white/5',
               )
             }
           >
@@ -34,10 +42,10 @@ export function Sidebar() {
             to="/search"
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors',
                 isActive
-                  ? "bg-accent text-white"
-                  : "text-muted-foreground hover:text-white hover:bg-white/5"
+                  ? 'bg-accent text-white'
+                  : 'text-muted-foreground hover:text-white hover:bg-white/5',
               )
             }
           >
@@ -48,10 +56,10 @@ export function Sidebar() {
             to="/library"
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                'flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors',
                 isActive
-                  ? "bg-accent text-white"
-                  : "text-muted-foreground hover:text-white hover:bg-white/5"
+                  ? 'bg-accent text-white'
+                  : 'text-muted-foreground hover:text-white hover:bg-white/5',
               )
             }
           >
@@ -90,15 +98,15 @@ export function Sidebar() {
               </button>
             </div>
           </div>
-          
+
           <div className="px-3">
-             <button className="flex items-center gap-3 w-full text-left py-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors">
-                <PlusCircle className="h-5 w-5" />
-                Nova Playlist de Ritual
-             </button>
+            <button className="flex items-center gap-3 w-full text-left py-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors">
+              <PlusCircle className="h-5 w-5" />
+              Nova Playlist de Ritual
+            </button>
           </div>
         </div>
       </ScrollArea>
     </div>
-  );
+  )
 }
