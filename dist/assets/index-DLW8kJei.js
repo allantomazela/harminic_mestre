@@ -19124,6 +19124,28 @@ var Plus = createLucideIcon("plus", [["path", {
 	d: "M12 5v14",
 	key: "s699le"
 }]]);
+var Repeat1 = createLucideIcon("repeat-1", [
+	["path", {
+		d: "m17 2 4 4-4 4",
+		key: "nntrym"
+	}],
+	["path", {
+		d: "M3 11v-1a4 4 0 0 1 4-4h14",
+		key: "84bu3i"
+	}],
+	["path", {
+		d: "m7 22-4-4 4-4",
+		key: "1wqhfi"
+	}],
+	["path", {
+		d: "M21 13v1a4 4 0 0 1-4 4H3",
+		key: "1rx37r"
+	}],
+	["path", {
+		d: "M11 10h1v4",
+		key: "70cz1p"
+	}]
+]);
 var Repeat = createLucideIcon("repeat", [
 	["path", {
 		d: "m17 2 4 4-4 4",
@@ -19221,6 +19243,13 @@ var User = createLucideIcon("user", [["path", {
 	r: "4",
 	key: "17ys0d"
 }]]);
+var Volume1 = createLucideIcon("volume-1", [["path", {
+	d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+	key: "uqj9uw"
+}], ["path", {
+	d: "M16 9a5 5 0 0 1 0 6",
+	key: "1q6k2b"
+}]]);
 var Volume2 = createLucideIcon("volume-2", [
 	["path", {
 		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
@@ -19233,6 +19262,26 @@ var Volume2 = createLucideIcon("volume-2", [
 	["path", {
 		d: "M19.364 18.364a9 9 0 0 0 0-12.728",
 		key: "ijwkga"
+	}]
+]);
+var VolumeX = createLucideIcon("volume-x", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "9",
+		y2: "15",
+		key: "1ewh16"
+	}],
+	["line", {
+		x1: "16",
+		x2: "22",
+		y1: "9",
+		y2: "15",
+		key: "5ykzw1"
 	}]
 ]);
 var X = createLucideIcon("x", [["path", {
@@ -24241,6 +24290,8 @@ const PlayerProvider = ({ children }) => {
 	const [duration, setDuration] = (0, import_react.useState)(0);
 	const [volume, setVolumeState] = (0, import_react.useState)(.8);
 	const [isFullScreen, setIsFullScreen] = (0, import_react.useState)(false);
+	const [isShuffle, setIsShuffle] = (0, import_react.useState)(false);
+	const [repeatMode, setRepeatMode] = (0, import_react.useState)("none");
 	const audioRef = (0, import_react.useRef)(null);
 	const nextTrackRef = (0, import_react.useRef)(() => {});
 	(0, import_react.useEffect)(() => {
@@ -24301,8 +24352,18 @@ const PlayerProvider = ({ children }) => {
 	};
 	const nextTrack = () => {
 		if (!currentTrack || queue.length === 0) return;
+		if (repeatMode === "one" && audioRef.current) {
+			audioRef.current.currentTime = 0;
+			audioRef.current.play();
+			return;
+		}
 		const currentIndex = queue.findIndex((t) => t.id === currentTrack.id);
+		if (isShuffle) {
+			playTrack(queue[Math.floor(Math.random() * queue.length)]);
+			return;
+		}
 		if (currentIndex < queue.length - 1) playTrack(queue[currentIndex + 1]);
+		else if (repeatMode === "all") playTrack(queue[0]);
 		else {
 			setIsPlaying(false);
 			if (audioRef.current) audioRef.current.currentTime = 0;
@@ -24310,7 +24371,13 @@ const PlayerProvider = ({ children }) => {
 	};
 	(0, import_react.useEffect)(() => {
 		nextTrackRef.current = nextTrack;
-	}, [nextTrack]);
+	}, [
+		nextTrack,
+		repeatMode,
+		isShuffle,
+		queue,
+		currentTrack
+	]);
 	const prevTrack = () => {
 		if (!currentTrack || queue.length === 0) return;
 		const currentIndex = queue.findIndex((t) => t.id === currentTrack.id);
@@ -24319,6 +24386,7 @@ const PlayerProvider = ({ children }) => {
 			return;
 		}
 		if (currentIndex > 0) playTrack(queue[currentIndex - 1]);
+		else if (repeatMode === "all") playTrack(queue[queue.length - 1]);
 	};
 	const seek = (time) => {
 		if (audioRef.current) {
@@ -24336,6 +24404,22 @@ const PlayerProvider = ({ children }) => {
 		setQueue((prev) => [...prev, track]);
 		toast.success("Adicionado à fila de reprodução");
 	};
+	const toggleShuffle = () => {
+		setIsShuffle(!isShuffle);
+		toast(isShuffle ? "Modo aleatório desativado" : "Modo aleatório ativado");
+	};
+	const toggleRepeat = () => {
+		setRepeatMode((current) => {
+			if (current === "none") return "all";
+			if (current === "all") return "one";
+			return "none";
+		});
+	};
+	(0, import_react.useEffect)(() => {
+		if (repeatMode === "all") toast("Repetir tudo");
+		else if (repeatMode === "one") toast("Repetir uma");
+		else if (repeatMode === "none" && !isShuffle && queue.length > 0) {}
+	}, [repeatMode]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlayerContext.Provider, {
 		value: {
 			currentTrack,
@@ -24352,7 +24436,11 @@ const PlayerProvider = ({ children }) => {
 			queue,
 			isFullScreen,
 			toggleFullScreen,
-			addToQueue
+			addToQueue,
+			isShuffle,
+			repeatMode,
+			toggleShuffle,
+			toggleRepeat
 		},
 		children
 	});
@@ -28237,12 +28325,12 @@ var Range = SliderRange;
 var Thumb = SliderThumb;
 var Slider = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$2, {
 	ref,
-	className: cn("relative flex w-full touch-none select-none items-center", className),
+	className: cn("relative flex w-full touch-none select-none items-center group", className),
 	...props,
 	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Track, {
-		className: "relative h-2 w-full grow overflow-hidden rounded-full bg-secondary",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Range, { className: "absolute h-full bg-primary" })
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Thumb, { className: "block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" })]
+		className: "relative h-1.5 w-full grow overflow-hidden rounded-full bg-white/10",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Range, { className: "absolute h-full bg-primary group-hover:bg-primary/90 transition-colors" })
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Thumb, { className: "block h-4 w-4 rounded-full border border-primary/50 bg-white shadow transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 opacity-0 group-hover:opacity-100" })]
 }));
 Slider.displayName = Root$2.displayName;
 var generateTracks = (count$3, prefix) => {
@@ -28335,7 +28423,7 @@ function formatTime(seconds) {
 	return `${minutes}:${remainingSeconds < 10 ? "0" : ""}${remainingSeconds}`;
 }
 function PlayerBar() {
-	const { currentTrack, isPlaying, togglePlay, nextTrack, prevTrack, seek, currentTime, duration, volume, setVolume, toggleFullScreen } = usePlayer();
+	const { currentTrack, isPlaying, togglePlay, nextTrack, prevTrack, seek, currentTime, duration, volume, setVolume, toggleFullScreen, isShuffle, repeatMode, toggleShuffle, toggleRepeat } = usePlayer();
 	const progress = duration ? currentTime / duration * 100 : 0;
 	const handleSeek = (value) => {
 		seek(value[0] / 100 * duration);
@@ -28343,125 +28431,151 @@ function PlayerBar() {
 	const handleVolume = (value) => {
 		setVolume(value[0]);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "fixed bottom-0 left-0 right-0 h-[90px] bg-card border-t border-border px-4 flex items-center justify-between z-50",
+	const getVolumeIcon = () => {
+		if (volume === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "h-5 w-5" });
+		if (volume < .5) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume1, { className: "h-5 w-5" });
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-5 w-5" });
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+		className: "fixed bottom-0 left-0 right-0 h-[90px] bg-black border-t border-white/10 px-4 flex items-center justify-between z-50 select-none",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex items-center gap-4 w-[30%] min-w-[200px]",
-				children: currentTrack ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: currentTrack.cover,
-					alt: currentTrack.title,
-					className: "h-14 w-14 rounded shadow-md object-cover"
+				className: "flex items-center gap-4 w-[30%] min-w-[180px]",
+				children: currentTrack ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative group shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: currentTrack.cover,
+						alt: currentTrack.title,
+						className: "h-14 w-14 rounded shadow-lg object-cover bg-neutral-800"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors rounded" })]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col overflow-hidden",
+					className: "flex flex-col justify-center overflow-hidden mr-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-sm font-semibold text-white truncate hover:underline cursor-pointer hover:text-primary transition-colors",
+						className: "text-sm font-medium text-white truncate hover:underline cursor-pointer transition-colors",
 						children: currentTrack.title
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "text-xs text-muted-foreground truncate hover:text-white cursor-pointer transition-colors",
+						className: "text-xs text-neutral-400 truncate hover:text-white cursor-pointer transition-colors",
 						children: [
 							currentTrack.artist,
-							" • ",
+							currentTrack.moment && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-neutral-500 mx-1",
+								children: "•"
+							}),
 							currentTrack.moment
 						]
 					})]
 				})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-14 w-14 bg-white/5 rounded animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-4 opacity-50",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-14 w-14 bg-white/10 rounded animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-4 w-24 bg-white/5 rounded animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-3 w-16 bg-white/5 rounded animate-pulse" })]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-4 w-32 bg-white/10 rounded animate-pulse" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-3 w-20 bg-white/10 rounded animate-pulse" })]
 					})]
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex flex-col items-center gap-2 w-[40%] max-w-[722px]",
+				className: "flex flex-col items-center justify-center gap-1 w-[40%] max-w-[722px]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-4",
+					className: "flex items-center gap-4 md:gap-6 mb-1",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tooltip, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
 							asChild: true,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								variant: "ghost",
 								size: "icon",
-								className: "text-muted-foreground hover:text-white h-8 w-8 hover:scale-110 transition-transform",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" })
+								className: cn("h-8 w-8 transition-all duration-200 relative", isShuffle ? "text-primary" : "text-neutral-400 hover:text-white"),
+								onClick: toggleShuffle,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" }), isShuffle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" })]
 							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Ordem Aleatória" })] }),
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipContent, { children: ["Ordem Aleatória ", isShuffle ? "(Ativado)" : "(Desativado)"] })] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white hover:scale-110 transition-transform",
+							className: "text-neutral-400 hover:text-white transition-transform hover:scale-105",
 							onClick: prevTrack,
 							disabled: !currentTrack,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-5 w-5 fill-current" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							size: "icon",
-							className: "h-8 w-8 rounded-full bg-primary text-primary-foreground hover:scale-105 transition-transform hover:bg-primary/90 shadow-md",
+							className: "h-9 w-9 md:h-10 md:w-10 rounded-full bg-white text-black hover:scale-105 transition-all hover:bg-white/90 shadow-lg flex items-center justify-center p-0",
 							onClick: togglePlay,
 							disabled: !currentTrack,
-							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current translate-x-0.5" })
+							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-5 w-5 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-5 w-5 fill-current translate-x-0.5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white hover:scale-110 transition-transform",
+							className: "text-neutral-400 hover:text-white transition-transform hover:scale-105",
 							onClick: nextTrack,
 							disabled: !currentTrack,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-5 w-5 fill-current" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tooltip, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
 							asChild: true,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 								variant: "ghost",
 								size: "icon",
-								className: "text-muted-foreground hover:text-white h-8 w-8 hover:scale-110 transition-transform",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" })
+								className: cn("h-8 w-8 transition-all duration-200 relative", repeatMode !== "none" ? "text-primary" : "text-neutral-400 hover:text-white"),
+								onClick: toggleRepeat,
+								children: [repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" }), repeatMode !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary" })]
 							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Repetir" })] })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipContent, { children: [
+							repeatMode === "none" && "Não Repetir",
+							repeatMode === "all" && "Repetir Tudo",
+							repeatMode === "one" && "Repetir Música"
+						] })] })
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2 w-full",
+					className: "flex items-center gap-2 w-full group",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xs text-muted-foreground w-10 text-right font-variant-numeric tabular-nums",
+							className: "text-xs text-neutral-400 w-10 text-right font-variant-numeric tabular-nums",
 							children: formatTime(currentTime)
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
-							value: [progress],
-							max: 100,
-							step: .1,
-							onValueChange: handleSeek,
-							className: "cursor-pointer group"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex-1 h-full flex items-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+								value: [progress],
+								max: 100,
+								step: .1,
+								onValueChange: handleSeek,
+								className: "cursor-pointer w-full"
+							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xs text-muted-foreground w-10 text-left font-variant-numeric tabular-nums",
+							className: "text-xs text-neutral-400 w-10 text-left font-variant-numeric tabular-nums",
 							children: formatTime(duration)
 						})
 					]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-end gap-3 w-[30%] min-w-[200px]",
+				className: "flex items-center justify-end gap-2 w-[30%] min-w-[180px]",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tooltip, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
 						asChild: true,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white h-8 w-8",
+							className: "text-neutral-400 hover:text-white h-8 w-8 transition-colors hidden md:inline-flex",
 							onClick: () => {},
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ListMusic, { className: "h-4 w-4" })
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipContent, { children: "Fila de Reprodução" })] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 w-32 group",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+						className: "flex items-center gap-2 w-24 md:w-32 group",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							variant: "ghost",
+							size: "icon",
+							className: "text-neutral-400 hover:text-white h-8 w-8 p-0",
+							onClick: () => setVolume(volume === 0 ? .8 : 0),
+							children: getVolumeIcon()
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
 							value: [volume],
 							max: 1,
 							step: .01,
 							onValueChange: handleVolume,
-							className: "cursor-pointer"
+							className: "cursor-pointer w-full"
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tooltip, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
@@ -28469,7 +28583,7 @@ function PlayerBar() {
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							variant: "ghost",
 							size: "icon",
-							className: "text-muted-foreground hover:text-white h-8 w-8 ml-2 hover:scale-110 transition-transform",
+							className: "text-neutral-400 hover:text-white h-8 w-8 ml-1 transition-colors hover:scale-110",
 							onClick: toggleFullScreen,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "h-4 w-4" })
 						})
@@ -29881,4 +29995,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BCQKIBL5.js.map
+//# sourceMappingURL=index-DLW8kJei.js.map

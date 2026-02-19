@@ -9,6 +9,8 @@ import React, {
 import { Track } from '@/lib/mock-data'
 import { toast } from 'sonner'
 
+type RepeatMode = 'none' | 'all' | 'one'
+
 interface PlayerContextType {
   currentTrack: Track | null
   isPlaying: boolean
@@ -25,6 +27,10 @@ interface PlayerContextType {
   isFullScreen: boolean
   toggleFullScreen: () => void
   addToQueue: (track: Track) => void
+  isShuffle: boolean
+  repeatMode: RepeatMode
+  toggleShuffle: () => void
+  toggleRepeat: () => void
 }
 
 const PlayerContext = createContext<PlayerContextType | undefined>(undefined)
@@ -39,9 +45,10 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
   const [duration, setDuration] = useState(0)
   const [volume, setVolumeState] = useState(0.8)
   const [isFullScreen, setIsFullScreen] = useState(false)
-  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const [isShuffle, setIsShuffle] = useState(false)
+  const [repeatMode, setRepeatMode] = useState<RepeatMode>('none')
 
-  // Ref to hold the latest nextTrack function to be used in event listener
+  const audioRef = useRef<HTMLAudioElement | null>(null)
   const nextTrackRef = useRef<() => void>(() => {})
 
   // Initialize audio element
@@ -57,7 +64,6 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
     const handleError = (e: Event) => {
       console.error('Audio error:', e)
       setIsPlaying(false)
-      // Only show toast if we actually have a track that failed
       if (audio.src) {
         toast.error('Erro ao carregar o áudio. Verifique sua conexão.')
       }
@@ -87,7 +93,6 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
           const playPromise = audio.play()
           if (playPromise !== undefined) {
             playPromise.catch((error) => {
-              // Ignore AbortError which happens when pausing/switching quickly
               if (error.name !== 'AbortError') {
                 console.error('Playback failed', error)
                 setIsPlaying(false)
@@ -112,7 +117,6 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
     if (contextTracks) {
       setQueue(contextTracks)
     } else if (queue.length === 0) {
-      // If no queue, play this one
       setQueue([track])
     }
 
@@ -131,25 +135,42 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
 
   const nextTrack = () => {
     if (!currentTrack || queue.length === 0) return
+
+    // Repeat One logic
+    if (repeatMode === 'one' && audioRef.current) {
+      audioRef.current.currentTime = 0
+      audioRef.current.play()
+      return
+    }
+
     const currentIndex = queue.findIndex((t) => t.id === currentTrack.id)
+
+    // Shuffle logic (simplified: random next track)
+    if (isShuffle) {
+      const randomIndex = Math.floor(Math.random() * queue.length)
+      playTrack(queue[randomIndex])
+      return
+    }
+
     if (currentIndex < queue.length - 1) {
       playTrack(queue[currentIndex + 1])
+    } else if (repeatMode === 'all') {
+      playTrack(queue[0]) // Loop back to start
     } else {
       setIsPlaying(false)
       if (audioRef.current) audioRef.current.currentTime = 0
     }
   }
 
-  // Update the ref whenever nextTrack changes (due to state changes)
+  // Update the ref whenever nextTrack changes
   useEffect(() => {
     nextTrackRef.current = nextTrack
-  }, [nextTrack])
+  }, [nextTrack, repeatMode, isShuffle, queue, currentTrack])
 
   const prevTrack = () => {
     if (!currentTrack || queue.length === 0) return
     const currentIndex = queue.findIndex((t) => t.id === currentTrack.id)
 
-    // If we are more than 3 seconds in, just restart track
     if (currentTime > 3) {
       if (audioRef.current) audioRef.current.currentTime = 0
       return
@@ -157,6 +178,8 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
 
     if (currentIndex > 0) {
       playTrack(queue[currentIndex - 1])
+    } else if (repeatMode === 'all') {
+      playTrack(queue[queue.length - 1])
     }
   }
 
@@ -180,6 +203,30 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
     toast.success('Adicionado à fila de reprodução')
   }
 
+  const toggleShuffle = () => {
+    setIsShuffle(!isShuffle)
+    toast(isShuffle ? 'Modo aleatório desativado' : 'Modo aleatório ativado')
+  }
+
+  const toggleRepeat = () => {
+    setRepeatMode((current) => {
+      if (current === 'none') return 'all'
+      if (current === 'all') return 'one'
+      return 'none'
+    })
+
+    // Toast handled in effect or component if needed, but return value used for immediate feedback
+  }
+
+  useEffect(() => {
+    if (repeatMode === 'all') toast('Repetir tudo')
+    else if (repeatMode === 'one') toast('Repetir uma')
+    else if (repeatMode === 'none' && !isShuffle && queue.length > 0) {
+      // Only show if user interacted (simulated by checking if queue exists)
+      // toast("Repetição desativada");
+    }
+  }, [repeatMode])
+
   return (
     <PlayerContext.Provider
       value={{
@@ -198,6 +245,10 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({
         isFullScreen,
         toggleFullScreen,
         addToQueue,
+        isShuffle,
+        repeatMode,
+        toggleShuffle,
+        toggleRepeat,
       }}
     >
       {children}
