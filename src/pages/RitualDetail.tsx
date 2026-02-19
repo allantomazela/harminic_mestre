@@ -2,9 +2,10 @@ import { useParams } from 'react-router-dom'
 import { MOCK_RITUALS, formatTime } from '@/lib/mock-data'
 import { TrackList } from '@/components/TrackList'
 import { Button } from '@/components/ui/button'
-import { Play, Shuffle, Clock, Calendar } from 'lucide-react'
+import { Play, Shuffle, Clock, Calendar, Upload } from 'lucide-react'
 import { usePlayer } from '@/contexts/PlayerContext'
 import { useToast } from '@/hooks/use-toast'
+import { ImportWizard } from '@/components/ImportWizard'
 
 export default function RitualDetail() {
   const { id } = useParams()
@@ -29,7 +30,6 @@ export default function RitualDetail() {
   }
 
   const handleShuffle = () => {
-    // Implementation for shuffle would require shuffling the tracks array before passing
     const shuffled = [...ritual.tracks].sort(() => Math.random() - 0.5)
     if (shuffled.length > 0) {
       playTrack(shuffled[0], shuffled)
@@ -92,6 +92,15 @@ export default function RitualDetail() {
         >
           <Shuffle className="h-6 w-6" />
         </Button>
+        <ImportWizard>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-10 w-10 text-muted-foreground hover:text-white"
+          >
+            <Upload className="h-6 w-6" />
+          </Button>
+        </ImportWizard>
       </div>
 
       {/* Track List */}

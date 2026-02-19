@@ -27659,7 +27659,7 @@ var SelectSeparator = import_react.forwardRef(({ className, ...props }, ref) => 
 	...props
 }));
 SelectSeparator.displayName = Separator$1.displayName;
-function ImportWizard() {
+function ImportWizard({ children }) {
 	const [open, setOpen] = (0, import_react.useState)(false);
 	const [items, setItems] = (0, import_react.useState)([]);
 	const fileInputRef = (0, import_react.useRef)(null);
@@ -27705,7 +27705,7 @@ function ImportWizard() {
 		onOpenChange: setOpen,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTrigger, {
 			asChild: true,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+			children: children || /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 				variant: "ghost",
 				className: "w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors group",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-5 w-5 group-hover:text-primary transition-colors" }), "Importar Música"]
@@ -29446,18 +29446,27 @@ function RitualDetail() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "px-6 md:px-8 py-6 flex items-center gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					size: "icon",
-					className: "h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-all",
-					onClick: handlePlayAll,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-7 w-7 fill-current" })
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					variant: "ghost",
-					size: "icon",
-					className: "h-10 w-10 text-muted-foreground hover:text-white",
-					onClick: handleShuffle,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-6 w-6" })
-				})]
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						size: "icon",
+						className: "h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:scale-105 transition-all",
+						onClick: handlePlayAll,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-7 w-7 fill-current" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: "ghost",
+						size: "icon",
+						className: "h-10 w-10 text-muted-foreground hover:text-white",
+						onClick: handleShuffle,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-6 w-6" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImportWizard, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: "ghost",
+						size: "icon",
+						className: "h-10 w-10 text-muted-foreground hover:text-white",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-6 w-6" })
+					}) })
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "px-6 md:px-8",
@@ -30114,4 +30123,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BRE9J8vo.js.map
+//# sourceMappingURL=index-DW6oY_cy.js.map

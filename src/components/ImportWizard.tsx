@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -21,7 +21,6 @@ import {
 import { useLibrary } from '@/contexts/LibraryContext'
 import { Upload, Music, X, Plus } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { cn } from '@/lib/utils'
 
 interface ImportItem {
   file: File
@@ -29,7 +28,11 @@ interface ImportItem {
   artist: string
 }
 
-export function ImportWizard() {
+interface ImportWizardProps {
+  children?: ReactNode
+}
+
+export function ImportWizard({ children }: ImportWizardProps) {
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState<ImportItem[]>([])
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -82,22 +85,17 @@ export function ImportWizard() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
-          variant="ghost"
-          className="w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors group"
-        >
-          <Upload className="h-5 w-5 group-hover:text-primary transition-colors" />
-          Importar Música
-        </Button>
+        {children || (
+          <Button
+            variant="ghost"
+            className="w-full justify-start gap-3 px-3 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors group"
+          >
+            <Upload className="h-5 w-5 group-hover:text-primary transition-colors" />
+            Importar Música
+          </Button>
+        )}
       </DialogTrigger>
-      {/* 
-        Responsive DialogContent:
-        - w-[95vw] for mobile width
-        - sm:max-w-[600px] for desktop constraint
-        - max-h-[90vh] to fit in viewport
-        - flex flex-col to manage internal layout
-        - p-0 gap-0 to remove default padding/gaps and handle them in sections
-      */}
+
       <DialogContent className="w-[95vw] sm:max-w-[600px] max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden">
         {/* Fixed Header */}
         <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800/50 shrink-0 bg-black z-10">
@@ -113,7 +111,7 @@ export function ImportWizard() {
         {/* Scrollable Content Area - Fits available space */}
         <ScrollArea className="flex-1 w-full min-h-0">
           <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
-            {/* Upload Area - Responsive padding and sizing */}
+            {/* Upload Area */}
             <div
               className="border-2 border-dashed border-zinc-800 rounded-xl p-6 sm:p-8 text-center hover:bg-zinc-900/40 hover:border-primary/50 transition-all duration-300 cursor-pointer group"
               onClick={() => fileInputRef.current?.click()}
@@ -171,7 +169,7 @@ export function ImportWizard() {
                         </Button>
                       </div>
 
-                      {/* Responsive Inputs Grid - 1 col on mobile, 2 on desktop */}
+                      {/* Responsive Inputs Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                           <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase">
