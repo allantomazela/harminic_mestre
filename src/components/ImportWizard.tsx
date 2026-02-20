@@ -117,15 +117,14 @@ export function ImportWizard({ children }: ImportWizardProps) {
       </DialogTrigger>
 
       {/* 
-        Responsive Modal Structure:
-        - w-[95vw] sm:max-w-3xl: Adapts to screen width
-        - max-h-[90vh]: Constrains height to viewport, forcing scroll if content is too long
-        - flex flex-col: Enables sticky header/footer layout
-        - overflow-hidden: Contains the scroll area
+        Fixed height modal with sticky header/footer and scrollable content
+        - max-h-[85vh]: Viewport Constraint (85% of height) as per acceptance criteria
+        - flex flex-col: Allows sticky layout for header and footer
+        - overflow-hidden: Prevents outer scrolling, ensures scroll is contained
       */}
-      <DialogContent className="w-[95vw] max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden sm:rounded-xl">
+      <DialogContent className="w-[95vw] max-w-3xl max-h-[85vh] flex flex-col p-0 gap-0 bg-background border-zinc-800 text-foreground shadow-2xl overflow-hidden sm:rounded-xl">
         {/* Sticky Header */}
-        <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800 bg-black z-20 shrink-0">
+        <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800 bg-background z-20 shrink-0">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-zinc-900 flex items-center justify-center border border-zinc-800 shrink-0">
               <Upload className="h-5 w-5 text-primary" />
@@ -142,11 +141,11 @@ export function ImportWizard({ children }: ImportWizardProps) {
         </DialogHeader>
 
         {/* Scrollable Content Area */}
-        {/* flex-1 ensures it takes all available remaining space */}
+        {/* flex-1 ensures it takes all available remaining space between header and footer */}
         {/* min-h-0 is crucial for nested flex scrolling */}
-        <ScrollArea className="flex-1 w-full bg-black/50 min-h-0">
+        <ScrollArea className="flex-1 w-full bg-background/50 min-h-0">
           <div className="p-4 sm:p-6 space-y-6">
-            {/* Upload Area - Part of scroll flow */}
+            {/* Upload Area */}
             <div
               className={cn(
                 'border-2 border-dashed border-zinc-800 rounded-xl p-6 sm:p-8 text-center transition-all duration-300 cursor-pointer group relative overflow-hidden',
@@ -229,7 +228,7 @@ export function ImportWizard({ children }: ImportWizardProps) {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-full transition-colors shrink-0 -mt-1 -mr-1"
+                            className="h-8 w-8 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-full transition-colors shrink-0 -mt-1 -mr-1 cursor-pointer"
                             onClick={() => handleRemove(idx)}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -315,7 +314,7 @@ export function ImportWizard({ children }: ImportWizardProps) {
         </ScrollArea>
 
         {/* Sticky Footer */}
-        <DialogFooter className="p-4 sm:p-6 border-t border-zinc-800 bg-black z-20 shrink-0 gap-3 sm:gap-0">
+        <DialogFooter className="p-4 sm:p-6 border-t border-zinc-800 bg-background z-20 shrink-0 gap-3 sm:gap-0">
           <Button
             variant="ghost"
             onClick={() => setOpen(false)}

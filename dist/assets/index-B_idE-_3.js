@@ -27736,10 +27736,10 @@ function ImportWizard({ children }) {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-5 w-5 group-hover:text-primary transition-colors" }), "Importar Música"]
 			})
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-			className: "w-[95vw] max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden sm:rounded-xl",
+			className: "w-[95vw] max-w-3xl max-h-[85vh] flex flex-col p-0 gap-0 bg-background border-zinc-800 text-foreground shadow-2xl overflow-hidden sm:rounded-xl",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
-					className: "p-4 sm:p-6 border-b border-zinc-800 bg-black z-20 shrink-0",
+					className: "p-4 sm:p-6 border-b border-zinc-800 bg-background z-20 shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -27758,7 +27758,7 @@ function ImportWizard({ children }) {
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollArea, {
-					className: "flex-1 w-full bg-black/50 min-h-0",
+					className: "flex-1 w-full bg-background/50 min-h-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 sm:p-6 space-y-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -27838,7 +27838,7 @@ function ImportWizard({ children }) {
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 												variant: "ghost",
 												size: "icon",
-												className: "h-8 w-8 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-full transition-colors shrink-0 -mt-1 -mr-1",
+												className: "h-8 w-8 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-full transition-colors shrink-0 -mt-1 -mr-1 cursor-pointer",
 												onClick: () => handleRemove(idx),
 												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
 											})]
@@ -27911,7 +27911,7 @@ function ImportWizard({ children }) {
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
-					className: "p-4 sm:p-6 border-t border-zinc-800 bg-black z-20 shrink-0 gap-3 sm:gap-0",
+					className: "p-4 sm:p-6 border-t border-zinc-800 bg-background z-20 shrink-0 gap-3 sm:gap-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						variant: "ghost",
 						onClick: () => setOpen(false),
@@ -30202,4 +30202,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-DqIkHMhD.js.map
+//# sourceMappingURL=index-B_idE-_3.js.map
