@@ -31,11 +31,11 @@ export function FullScreenPlayer() {
   if (!isFullScreen) return null
 
   return (
-    <div className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-300">
+    <div className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-300">
       {/* Background Image with blur */}
       {currentTrack && (
         <div
-          className="absolute inset-0 opacity-10 blur-3xl bg-cover bg-center pointer-events-none"
+          className="absolute inset-0 opacity-20 blur-3xl bg-cover bg-center pointer-events-none"
           style={{ backgroundImage: `url(${currentTrack.cover})` }}
         />
       )}
@@ -51,63 +51,79 @@ export function FullScreenPlayer() {
         </Button>
       </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl px-8 w-full">
-        <div className="mb-12">
-          <h3 className="text-xl md:text-2xl text-primary font-medium tracking-widest uppercase mb-4 opacity-80">
-            Momento Atual
+      <div className="relative z-10 flex flex-col items-center text-center max-w-5xl px-8 w-full h-full justify-center">
+        <div className="flex-1 flex flex-col justify-center items-center w-full">
+          {/* Moment Label */}
+          <h3 className="text-xl md:text-3xl text-primary font-bold tracking-[0.2em] uppercase mb-8 opacity-90 animate-fade-in-down">
+            {currentTrack?.moment || 'Reproduzindo Agora'}
           </h3>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight drop-shadow-2xl">
-            {currentTrack?.moment ||
-              currentTrack?.title ||
-              'Selecione um Ritual'}
-          </h1>
-          {currentTrack?.moment && (
-            <p className="text-2xl text-muted-foreground mt-4 font-light">
-              {currentTrack.title}
+
+          {/* Main Title / Quote */}
+          {currentTrack?.quote ? (
+            <div className="max-w-4xl space-y-8 animate-fade-in-up">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight drop-shadow-2xl">
+                "{currentTrack.quote}"
+              </h1>
+              <p className="text-2xl text-muted-foreground font-light italic">
+                — {currentTrack.title}
+              </p>
+            </div>
+          ) : (
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight drop-shadow-2xl animate-fade-in-up">
+              {currentTrack?.title || 'Selecione um Ritual'}
+            </h1>
+          )}
+
+          {/* Artist Info if no quote */}
+          {!currentTrack?.quote && currentTrack?.moment && (
+            <p className="text-3xl text-muted-foreground mt-6 font-light animate-fade-in-up delay-100">
+              {currentTrack.artist}
             </p>
           )}
         </div>
 
         {/* Big Controls */}
-        <div className="flex items-center gap-12 mb-16">
+        <div className="flex items-center gap-16 mb-20 scale-125">
           <Button
             variant="outline"
             size="icon"
-            className="h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform"
+            className="h-20 w-20 rounded-full border-white/20 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform"
             onClick={prevTrack}
           >
             <SkipBack className="h-10 w-10 text-white" />
           </Button>
 
           <Button
-            className="h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_40px_rgba(30,215,96,0.4)] transition-all hover:scale-105"
+            className="h-32 w-32 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_50px_rgba(30,215,96,0.5)] transition-all hover:scale-105"
             onClick={togglePlay}
           >
             {isPlaying ? (
-              <Pause className="h-14 w-14 fill-primary-foreground text-primary-foreground" />
+              <Pause className="h-16 w-16 fill-primary-foreground text-primary-foreground" />
             ) : (
-              <Play className="h-14 w-14 fill-primary-foreground text-primary-foreground" />
+              <Play className="h-16 w-16 fill-primary-foreground text-primary-foreground" />
             )}
           </Button>
 
           <Button
             variant="outline"
             size="icon"
-            className="h-20 w-20 rounded-full border-white/10 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform"
+            className="h-20 w-20 rounded-full border-white/20 bg-transparent hover:bg-white/10 hover:scale-105 transition-transform"
             onClick={nextTrack}
           >
             <SkipForward className="h-10 w-10 text-white" />
           </Button>
         </div>
 
-        {/* Next Moment */}
-        <div className="bg-white/5 rounded-2xl p-8 w-full max-w-2xl border border-white/10">
-          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-            A Seguir
-          </h4>
-          <p className="text-2xl md:text-3xl text-white font-medium">
-            {nextTrackTitle}
-          </p>
+        {/* Footer Info */}
+        <div className="absolute bottom-12 left-0 right-0 flex justify-center">
+          <div className="bg-zinc-900/80 backdrop-blur-md px-8 py-4 rounded-full border border-white/10">
+            <span className="text-zinc-400 uppercase text-sm tracking-wider font-semibold mr-3">
+              A SEGUIR
+            </span>
+            <span className="text-white text-lg font-bold">
+              {nextTrackTitle}
+            </span>
+          </div>
         </div>
       </div>
     </div>

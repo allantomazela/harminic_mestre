@@ -1,5 +1,4 @@
 /* Mock Data Layer to simulate SQLite database */
-// Removed unused imports
 
 export interface Track {
   id: string
@@ -11,6 +10,7 @@ export interface Track {
   url: string // audio url
   type: 'loop' | 'one-shot'
   moment?: string // specific ritual moment (e.g., "Entrada")
+  quote?: string // Ritual quote for presentation mode
 }
 
 export interface Ritual {
@@ -39,7 +39,6 @@ const generateTracks = (count: number, prefix: string): Track[] => {
     artist: 'Orquestra Maçônica',
     album: 'Harmonia Sagrada Vol. 1',
     duration: 180 + Math.floor(Math.random() * 120),
-    // Using photo endpoint for track covers to ensure validity and variety
     cover: `https://img.usecurling.com/p/300/300?q=classical%20instrument%20${i}`,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', // Placeholder MP3
     type: i % 3 === 0 ? 'loop' : 'one-shot',
@@ -51,6 +50,10 @@ const generateTracks = (count: number, prefix: string): Track[] => {
           : i === count - 1
             ? 'Encerramento'
             : 'Circulação',
+    quote:
+      i % 2 === 0
+        ? 'Que a sabedoria ilumine nossos passos e a harmonia guie nossos corações.'
+        : undefined,
   }))
 }
 

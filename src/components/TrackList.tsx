@@ -1,6 +1,14 @@
 import { useState } from 'react'
 import { Track, formatTime } from '@/lib/mock-data'
-import { Play, Pause, Clock, Pencil } from 'lucide-react'
+import {
+  Play,
+  Pause,
+  Clock,
+  Pencil,
+  MoreHorizontal,
+  Plus,
+  Trash2,
+} from 'lucide-react'
 import { usePlayer } from '@/contexts/PlayerContext'
 import { cn } from '@/lib/utils'
 import {
@@ -13,21 +21,34 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { EditTrackDialog } from '@/components/EditTrackDialog'
+import { AddToPlaylistDialog } from '@/components/AddToPlaylistDialog'
 
 interface TrackListProps {
   tracks: Track[]
   contextTracks?: Track[]
   showAlbum?: boolean
+  onRemoveFromPlaylist?: (trackId: string) => void
 }
 
 export function TrackList({
   tracks,
   contextTracks,
   showAlbum = true,
+  onRemoveFromPlaylist,
 }: TrackListProps) {
   const { currentTrack, isPlaying, playTrack, togglePlay } = usePlayer()
   const [editingTrack, setEditingTrack] = useState<Track | null>(null)
+  const [addToPlaylistTrack, setAddToPlaylistTrack] = useState<Track | null>(
+    null,
+  )
 
   const handlePlay = (track: Track) => {
     if (currentTrack?.id === track.id) {
@@ -37,8 +58,7 @@ export function TrackList({
     }
   }
 
-  const handleEditClick = (e: React.MouseEvent, track: Track) => {
-    e.stopPropagation()
+  const handleEditClick = (track: Track) => {
     setEditingTrack(track)
   }
 
@@ -69,7 +89,7 @@ export function TrackList({
 
             return (
               <TableRow
-                key={track.id}
+                key={`${track.id}-${index}`}
                 className="group border-transparent hover:bg-white/5 cursor-pointer transition-colors"
                 onDoubleClick={() => handlePlay(track)}
               >
@@ -158,17 +178,62 @@ export function TrackList({
                   {formatTime(track.duration)}
                 </TableCell>
                 <TableCell>
-                  {canEdit && (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-zinc-500 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                      onClick={(e) => handleEditClick(e, track)}
-                      title="Editar música"
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-muted-foreground hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                      align="end"
+                      className="bg-zinc-900 border-zinc-800 text-white"
                     >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                  )}
+                      <DropdownMenuItem
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setAddToPlaylistTrack(track)
+                        }}
+                        className="focus:bg-zinc-800 cursor-pointer"
+                      >
+                        <Plus className="mr-2 h-4 w-4" />
+                        Adicionar à Playlist
+                      </DropdownMenuItem>
+
+                      {canEdit && (
+                        <DropdownMenuItem
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            handleEditClick(track)
+                          }}
+                          className="focus:bg-zinc-800 cursor-pointer"
+                        >
+                          <Pencil className="mr-2 h-4 w-4" />
+                          Editar Detalhes
+                        </DropdownMenuItem>
+                      )}
+
+                      {onRemoveFromPlaylist && (
+                        <>
+                          <DropdownMenuSeparator className="bg-zinc-800" />
+                          <DropdownMenuItem
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              onRemoveFromPlaylist(track.id)
+                            }}
+                            className="text-red-400 focus:bg-red-950/20 focus:text-red-300 cursor-pointer"
+                          >
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Remover da Playlist
+                          </DropdownMenuItem>
+                        </>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </TableCell>
               </TableRow>
             )
@@ -180,6 +245,12 @@ export function TrackList({
         track={editingTrack}
         open={!!editingTrack}
         onOpenChange={(open) => !open && setEditingTrack(null)}
+      />
+
+      <AddToPlaylistDialog
+        track={addToPlaylistTrack}
+        open={!!addToPlaylistTrack}
+        onOpenChange={(open) => !open && setAddToPlaylistTrack(null)}
       />
     </>
   )

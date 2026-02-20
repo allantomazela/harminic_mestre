@@ -9,6 +9,7 @@ import RitualDetail from './pages/RitualDetail'
 import Library from './pages/Library'
 import Search from './pages/Search'
 import NotFound from './pages/NotFound'
+import PlaylistDetail from './pages/PlaylistDetail'
 
 const App = () => (
   <BrowserRouter
@@ -22,6 +23,7 @@ const App = () => (
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/ritual/:id" element={<RitualDetail />} />
+            <Route path="/playlist/:id" element={<PlaylistDetail />} />
             <Route path="/library" element={<Library />} />
             <Route path="/search" element={<Search />} />
             <Route path="*" element={<NotFound />} />

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import {
   Home,
   Search,
@@ -7,13 +7,19 @@ import {
   Compass,
   Scroll,
   Star,
+  ListMusic,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { ImportWizard } from '@/components/ImportWizard'
+import { useLibrary } from '@/contexts/LibraryContext'
+import { CreatePlaylistDialog } from '@/components/CreatePlaylistDialog'
 
 export function Sidebar() {
+  const { playlists } = useLibrary()
+  const navigate = useNavigate()
+
   return (
     <div className="w-60 flex-col fixed left-0 top-0 bottom-[90px] bg-black border-r border-border hidden md:flex z-20">
       <div className="p-6">
@@ -85,7 +91,7 @@ export function Sidebar() {
 
           <div className="px-3 py-2">
             <h2 className="mb-2 px-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              Rituais Salvos
+              Rituais
             </h2>
             <div className="space-y-1">
               <button className="flex items-center gap-2 w-full text-left px-0 py-1.5 text-sm font-medium text-muted-foreground hover:text-white transition-colors group">
@@ -110,10 +116,30 @@ export function Sidebar() {
           </div>
 
           <div className="px-3">
-            <button className="flex items-center gap-3 w-full text-left py-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors">
-              <PlusCircle className="h-5 w-5" />
-              Nova Playlist
-            </button>
+            <h2 className="mb-2 px-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              Suas Playlists
+            </h2>
+            <div className="space-y-1">
+              <CreatePlaylistDialog triggerClassName="flex items-center gap-3 w-full text-left py-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors justify-start px-0" />
+
+              {playlists.map((pl) => (
+                <NavLink
+                  key={pl.id}
+                  to={`/playlist/${pl.id}`}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex items-center gap-2 w-full text-left px-0 py-1.5 text-sm font-medium transition-colors truncate',
+                      isActive
+                        ? 'text-white'
+                        : 'text-muted-foreground hover:text-white',
+                    )
+                  }
+                >
+                  <ListMusic className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{pl.title}</span>
+                </NavLink>
+              ))}
+            </div>
           </div>
         </div>
       </ScrollArea>
