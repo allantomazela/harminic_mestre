@@ -27758,7 +27758,7 @@ function ImportWizard({ children }) {
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollArea, {
-					className: "flex-1 w-full bg-black/50",
+					className: "flex-1 w-full bg-black/50 min-h-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "p-4 sm:p-6 space-y-6",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -29380,9 +29380,19 @@ var Index = () => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "p-6 md:p-8 space-y-8 pb-32",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
-				className: "text-3xl md:text-4xl font-bold text-white mb-6",
-				children: [greeting, ", Ir.'. Mestre"]
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+					className: "text-3xl md:text-4xl font-bold text-white",
+					children: [greeting, ", Ir.'. Mestre"]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImportWizard, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					variant: "outline",
+					className: "gap-2 bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "inline",
+						children: "Importar Músicas"
+					})]
+				}) })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center justify-between mb-4",
@@ -30191,4 +30201,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-BuUeaEeP.js.map
+//# sourceMappingURL=index-GpUDHY_w.js.map

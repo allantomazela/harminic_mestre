@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { MOCK_RITUALS, Ritual, ALL_TRACKS } from '@/lib/mock-data'
 import { RitualCard } from '@/components/RitualCard'
 import { TrackList } from '@/components/TrackList'
+import { ImportWizard } from '@/components/ImportWizard'
+import { Upload } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const Index = () => {
   const [greeting, setGreeting] = useState('')
@@ -19,10 +22,21 @@ const Index = () => {
 
   return (
     <div className="p-6 md:p-8 space-y-8 pb-32">
-      {/* Greeting */}
-      <h1 className="text-3xl md:text-4xl font-bold text-white mb-6">
-        {greeting}, Ir.'. Mestre
-      </h1>
+      {/* Header Section with Greeting and Import Action */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <h1 className="text-3xl md:text-4xl font-bold text-white">
+          {greeting}, Ir.'. Mestre
+        </h1>
+        <ImportWizard>
+          <Button
+            variant="outline"
+            className="gap-2 bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white"
+          >
+            <Upload className="h-4 w-4" />
+            <span className="inline">Importar Músicas</span>
+          </Button>
+        </ImportWizard>
+      </div>
 
       {/* Quick Access / Recent Rituals */}
       <section>

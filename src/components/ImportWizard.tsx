@@ -127,7 +127,8 @@ export function ImportWizard({ children }: ImportWizardProps) {
         </DialogHeader>
 
         {/* Scrollable Content Area - Only this part scrolls */}
-        <ScrollArea className="flex-1 w-full bg-black/50">
+        {/* min-h-0 ensures the flex item can shrink properly to allow scrolling */}
+        <ScrollArea className="flex-1 w-full bg-black/50 min-h-0">
           <div className="p-4 sm:p-6 space-y-6">
             {/* Upload Area - Remains in scroll flow but styled to look distinct */}
             <div
