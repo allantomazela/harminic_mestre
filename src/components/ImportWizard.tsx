@@ -19,8 +19,9 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useLibrary } from '@/contexts/LibraryContext'
-import { Upload, Music, X, Plus } from 'lucide-react'
+import { Upload, Music, Plus, Trash2 } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { cn } from '@/lib/utils'
 
 interface ImportItem {
   file: File
@@ -48,7 +49,7 @@ export function ImportWizard({ children }: ImportWizardProps) {
       }))
       setItems((prev) => [...prev, ...newItems])
     }
-    // Reset input
+    // Reset input to allow selecting the same file again
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
@@ -82,6 +83,10 @@ export function ImportWizard({ children }: ImportWizardProps) {
     setOpen(false)
   }
 
+  const triggerFileInput = () => {
+    fileInputRef.current?.click()
+  }
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -96,26 +101,44 @@ export function ImportWizard({ children }: ImportWizardProps) {
         )}
       </DialogTrigger>
 
-      <DialogContent className="w-[95vw] sm:max-w-[600px] max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden">
+      {/* 
+        Responsive Modal Structure:
+        - w-[95vw] sm:max-w-3xl: Adapts to screen width, larger on desktop
+        - max-h-[90vh]: Prevents overflow on vertical axis
+        - flex flex-col: Enables sticky header/footer pattern
+        - overflow-hidden: Contains the scroll area
+      */}
+      <DialogContent className="w-[95vw] max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden sm:rounded-xl">
         {/* Fixed Header */}
-        <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800/50 shrink-0 bg-black z-10">
-          <DialogTitle className="text-xl font-bold tracking-tight pr-6">
-            Importar Músicas Locais
-          </DialogTitle>
-          <DialogDescription className="text-zinc-400">
-            Selecione arquivos de áudio do seu computador para adicionar à
-            biblioteca.
-          </DialogDescription>
+        <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800 bg-black z-20 shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-full bg-zinc-900 flex items-center justify-center border border-zinc-800 shrink-0">
+              <Upload className="h-5 w-5 text-primary" />
+            </div>
+            <div className="text-left">
+              <DialogTitle className="text-xl font-bold tracking-tight text-white">
+                Importar Músicas Locais
+              </DialogTitle>
+              <DialogDescription className="text-zinc-400 mt-0.5">
+                Adicione arquivos de áudio à sua biblioteca.
+              </DialogDescription>
+            </div>
+          </div>
         </DialogHeader>
 
-        {/* Scrollable Content Area - Fits available space */}
-        <ScrollArea className="flex-1 w-full min-h-0">
-          <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
-            {/* Upload Area */}
+        {/* Scrollable Content Area - Only this part scrolls */}
+        <ScrollArea className="flex-1 w-full bg-black/50">
+          <div className="p-4 sm:p-6 space-y-6">
+            {/* Upload Area - Remains in scroll flow but styled to look distinct */}
             <div
-              className="border-2 border-dashed border-zinc-800 rounded-xl p-6 sm:p-8 text-center hover:bg-zinc-900/40 hover:border-primary/50 transition-all duration-300 cursor-pointer group"
-              onClick={() => fileInputRef.current?.click()}
+              className={cn(
+                'border-2 border-dashed border-zinc-800 rounded-xl p-6 sm:p-8 text-center transition-all duration-300 cursor-pointer group relative overflow-hidden',
+                items.length > 0 ? 'py-6' : 'py-12',
+              )}
+              onClick={triggerFileInput}
             >
+              <div className="absolute inset-0 bg-gradient-to-b from-zinc-900/0 to-zinc-900/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
               <Input
                 ref={fileInputRef}
                 type="file"
@@ -124,13 +147,16 @@ export function ImportWizard({ children }: ImportWizardProps) {
                 className="hidden"
                 onChange={handleFileSelect}
               />
-              <div className="flex flex-col items-center gap-3">
-                <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300 shadow-inner">
-                  <Plus className="h-6 w-6 sm:h-7 sm:w-7 text-primary group-hover:scale-110 transition-transform duration-300" />
+
+              <div className="relative z-10 flex flex-col items-center gap-3">
+                <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-primary/10 group-hover:scale-110 transition-all duration-300 shadow-inner border border-zinc-800 group-hover:border-primary/30">
+                  <Plus className="h-6 w-6 sm:h-7 sm:w-7 text-zinc-400 group-hover:text-primary transition-colors duration-300" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">
-                    Clique para selecionar arquivos
+                  <p className="text-sm font-semibold text-zinc-300 group-hover:text-primary transition-colors">
+                    {items.length > 0
+                      ? 'Adicionar mais arquivos'
+                      : 'Clique para selecionar arquivos'}
                   </p>
                   <p className="text-xs text-zinc-500">
                     MP3, WAV, OGG suportados
@@ -141,112 +167,137 @@ export function ImportWizard({ children }: ImportWizardProps) {
 
             {/* Items List */}
             {items.length > 0 && (
-              <div className="space-y-3">
-                {items.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-zinc-900/60 border border-white/5 rounded-lg p-3 sm:p-4 flex items-start gap-3 sm:gap-4 group hover:border-white/10 transition-colors"
+              <div className="space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="flex items-center justify-between px-1">
+                  <h3 className="text-sm font-medium text-zinc-400">
+                    Arquivos Selecionados ({items.length})
+                  </h3>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setItems([])}
+                    className="h-6 text-xs text-red-400 hover:text-red-300 hover:bg-red-950/30 px-2"
                   >
-                    <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-white/5 mt-0.5">
-                      <Music className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-                    </div>
+                    Limpar tudo
+                  </Button>
+                </div>
 
-                    <div className="flex-1 space-y-3 min-w-0">
-                      <div className="flex items-center justify-between gap-4">
-                        <p
-                          className="text-sm font-medium truncate text-zinc-100"
-                          title={item.file.name}
-                        >
-                          {item.file.name}
-                        </p>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7 text-primary hover:text-primary/80 hover:bg-zinc-800 rounded-full transition-colors shrink-0"
-                          onClick={() => handleRemove(idx)}
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
+                <div className="space-y-3">
+                  {items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-zinc-900/40 border border-zinc-800 rounded-lg p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-4 group hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all duration-200"
+                    >
+                      {/* Icon - Fixed size to prevent shrinking */}
+                      <div className="h-10 w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-zinc-800 mt-1 sm:mt-0 shadow-sm">
+                        <Music className="h-5 w-5 text-primary" />
                       </div>
 
-                      {/* Responsive Inputs Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="space-y-1.5">
-                          <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase">
-                            Artista
-                          </Label>
-                          <Input
-                            value={item.artist}
-                            onChange={(e) =>
-                              updateItem(idx, 'artist', e.target.value)
-                            }
-                            className="h-8 text-xs bg-black border-zinc-800 focus-visible:ring-primary focus-visible:border-primary/50 text-white placeholder:text-zinc-600"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase">
-                            Momento
-                          </Label>
-                          <Select
-                            value={item.moment}
-                            onValueChange={(val) =>
-                              updateItem(idx, 'moment', val)
-                            }
+                      {/* Content Container */}
+                      <div className="flex-1 space-y-3 w-full min-w-0">
+                        {/* Title and Actions Row */}
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="space-y-0.5 min-w-0 flex-1">
+                            <p
+                              className="text-sm font-medium truncate text-zinc-100"
+                              title={item.file.name}
+                            >
+                              {item.file.name}
+                            </p>
+                            <p className="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">
+                              Local • {Math.round(item.file.size / 1024)} KB
+                            </p>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-full transition-colors shrink-0 -mt-1 -mr-1"
+                            onClick={() => handleRemove(idx)}
                           >
-                            <SelectTrigger className="h-8 text-xs bg-black border-zinc-800 focus:ring-primary focus:border-primary/50 text-white [&>svg]:text-primary [&>svg]:opacity-100">
-                              <SelectValue placeholder="Selecione" />
-                            </SelectTrigger>
-                            <SelectContent className="bg-black border-zinc-800 text-white z-[60]">
-                              <SelectItem
-                                value="Geral"
-                                className="focus:bg-primary focus:text-black cursor-pointer"
-                              >
-                                Geral
-                              </SelectItem>
-                              <SelectItem
-                                value="Abertura"
-                                className="focus:bg-primary focus:text-black cursor-pointer"
-                              >
-                                Abertura
-                              </SelectItem>
-                              <SelectItem
-                                value="Entrada"
-                                className="focus:bg-primary focus:text-black cursor-pointer"
-                              >
-                                Entrada
-                              </SelectItem>
-                              <SelectItem
-                                value="Circulação"
-                                className="focus:bg-primary focus:text-black cursor-pointer"
-                              >
-                                Circulação
-                              </SelectItem>
-                              <SelectItem
-                                value="Encerramento"
-                                className="focus:bg-primary focus:text-black cursor-pointer"
-                              >
-                                Encerramento
-                              </SelectItem>
-                              <SelectItem
-                                value="Banquete"
-                                className="focus:bg-primary focus:text-black cursor-pointer"
-                              >
-                                Banquete
-                              </SelectItem>
-                            </SelectContent>
-                          </Select>
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Responsive Inputs Grid - Preserves layout on mobile */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                          <div className="space-y-1.5 w-full">
+                            <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase pl-0.5">
+                              Artista
+                            </Label>
+                            <Input
+                              value={item.artist}
+                              onChange={(e) =>
+                                updateItem(idx, 'artist', e.target.value)
+                              }
+                              className="h-9 text-xs bg-black border-zinc-800 focus-visible:ring-primary focus-visible:border-primary/50 text-white placeholder:text-zinc-600 w-full"
+                              placeholder="Nome do artista"
+                            />
+                          </div>
+                          <div className="space-y-1.5 w-full">
+                            <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase pl-0.5">
+                              Momento
+                            </Label>
+                            <Select
+                              value={item.moment}
+                              onValueChange={(val) =>
+                                updateItem(idx, 'moment', val)
+                              }
+                            >
+                              <SelectTrigger className="h-9 text-xs bg-black border-zinc-800 focus:ring-primary focus:border-primary/50 text-white w-full [&>svg]:text-primary [&>svg]:opacity-100">
+                                <SelectValue placeholder="Selecione" />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-zinc-800 text-white z-[60]">
+                                <SelectItem
+                                  value="Geral"
+                                  className="focus:bg-primary focus:text-black cursor-pointer"
+                                >
+                                  Geral
+                                </SelectItem>
+                                <SelectItem
+                                  value="Abertura"
+                                  className="focus:bg-primary focus:text-black cursor-pointer"
+                                >
+                                  Abertura
+                                </SelectItem>
+                                <SelectItem
+                                  value="Entrada"
+                                  className="focus:bg-primary focus:text-black cursor-pointer"
+                                >
+                                  Entrada
+                                </SelectItem>
+                                <SelectItem
+                                  value="Circulação"
+                                  className="focus:bg-primary focus:text-black cursor-pointer"
+                                >
+                                  Circulação
+                                </SelectItem>
+                                <SelectItem
+                                  value="Encerramento"
+                                  className="focus:bg-primary focus:text-black cursor-pointer"
+                                >
+                                  Encerramento
+                                </SelectItem>
+                                <SelectItem
+                                  value="Banquete"
+                                  className="focus:bg-primary focus:text-black cursor-pointer"
+                                >
+                                  Banquete
+                                </SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             )}
           </div>
         </ScrollArea>
 
         {/* Fixed Footer */}
-        <DialogFooter className="p-4 sm:p-6 border-t border-zinc-800/50 bg-black shrink-0 gap-3 sm:gap-2">
+        <DialogFooter className="p-4 sm:p-6 border-t border-zinc-800 bg-black z-20 shrink-0 gap-3 sm:gap-0">
           <Button
             variant="ghost"
             onClick={() => setOpen(false)}
@@ -257,7 +308,7 @@ export function ImportWizard({ children }: ImportWizardProps) {
           <Button
             onClick={handleImport}
             disabled={items.length === 0 || isImporting}
-            className="bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)] w-full sm:w-auto"
+            className="bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)] w-full sm:w-auto ml-0 sm:ml-2"
           >
             {isImporting ? 'Importando...' : `Importar ${items.length} músicas`}
           </Button>
