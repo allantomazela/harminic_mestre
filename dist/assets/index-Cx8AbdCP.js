@@ -19085,6 +19085,24 @@ var Maximize2 = createLucideIcon("maximize-2", [
 		key: "wtvkvv"
 	}]
 ]);
+var Mic = createLucideIcon("mic", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M19 10v2a7 7 0 0 1-14 0v-2",
+		key: "1vc78b"
+	}],
+	["rect", {
+		x: "9",
+		y: "2",
+		width: "6",
+		height: "13",
+		rx: "3",
+		key: "s6n7sd"
+	}]
+]);
 var MicVocal = createLucideIcon("mic-vocal", [
 	["path", {
 		d: "m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12",
@@ -19147,6 +19165,24 @@ var MonitorSpeaker = createLucideIcon("monitor-speaker", [
 		key: "tqvash"
 	}]
 ]);
+var Music = createLucideIcon("music", [
+	["path", {
+		d: "M9 18V5l12-2v13",
+		key: "1jmyc2"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "16",
+		r: "3",
+		key: "1hluhg"
+	}]
+]);
 var Pause = createLucideIcon("pause", [["rect", {
 	x: "14",
 	y: "3",
@@ -19161,6 +19197,13 @@ var Pause = createLucideIcon("pause", [["rect", {
 	height: "18",
 	rx: "1",
 	key: "1wsw3u"
+}]]);
+var Pencil = createLucideIcon("pencil", [["path", {
+	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+	key: "1a8usu"
+}], ["path", {
+	d: "m15 5 4 4",
+	key: "1mk7zo"
 }]]);
 var Play = createLucideIcon("play", [["path", {
 	d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
@@ -19211,6 +19254,20 @@ var Repeat = createLucideIcon("repeat", [
 	["path", {
 		d: "M21 13v1a4 4 0 0 1-4 4H3",
 		key: "1rx37r"
+	}]
+]);
+var Save = createLucideIcon("save", [
+	["path", {
+		d: "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+		key: "1c8476"
+	}],
+	["path", {
+		d: "M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7",
+		key: "1ydtos"
+	}],
+	["path", {
+		d: "M7 3v4a1 1 0 0 0 1 1h7",
+		key: "t51u73"
 	}]
 ]);
 var Scroll = createLucideIcon("scroll", [["path", {
@@ -24276,6 +24333,9 @@ const saveTrack = async (track) => {
 const getAllTracks = async () => {
 	return (await initDB()).getAll("tracks");
 };
+const getTrack = async (id) => {
+	return (await initDB()).get("tracks", id);
+};
 const convertLocalTrackToTrack = (localTrack) => {
 	const url = URL.createObjectURL(localTrack.file);
 	return {
@@ -24337,12 +24397,32 @@ const LibraryProvider = ({ children }) => {
 			toast.error("Falha ao importar músicas");
 		}
 	};
+	const updateTrack = async (id, updates) => {
+		try {
+			const existingTrack = await getTrack(id);
+			if (!existingTrack) throw new Error("Música não encontrada no banco de dados");
+			await saveTrack({
+				...existingTrack,
+				title: updates.title ?? existingTrack.title,
+				artist: updates.artist ?? existingTrack.artist,
+				album: updates.album ?? existingTrack.album,
+				moment: updates.moment ?? existingTrack.moment
+			});
+			await refreshLibrary();
+			toast.success("Música atualizada com sucesso!");
+		} catch (error) {
+			console.error("Update failed:", error);
+			toast.error("Falha ao atualizar música");
+			throw error;
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LibraryContext.Provider, {
 		value: {
 			localTracks,
 			isLoading,
 			refreshLibrary,
-			importTracks
+			importTracks,
+			updateTrack
 		},
 		children
 	});
@@ -28952,7 +29032,7 @@ var require_use_sync_external_store_shim_development = /* @__PURE__ */ __commonJ
 				var cachedValue = getSnapshot();
 				objectIs(value, cachedValue) || (console.error("The result of getSnapshot should be cached to avoid an infinite loop"), didWarnUncachedGetSnapshot = !0);
 			}
-			cachedValue = useState$7({ inst: {
+			cachedValue = useState$9({ inst: {
 				value,
 				getSnapshot
 			} });
@@ -28966,7 +29046,7 @@ var require_use_sync_external_store_shim_development = /* @__PURE__ */ __commonJ
 				value,
 				getSnapshot
 			]);
-			useEffect$5(function() {
+			useEffect$6(function() {
 				checkIfSnapshotChanged(inst) && forceUpdate({ inst });
 				return subscribe$1(function() {
 					checkIfSnapshotChanged(inst) && forceUpdate({ inst });
@@ -28989,7 +29069,7 @@ var require_use_sync_external_store_shim_development = /* @__PURE__ */ __commonJ
 			return getSnapshot();
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React$4 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState$7 = React$4.useState, useEffect$5 = React$4.useEffect, useLayoutEffect$1 = React$4.useLayoutEffect, useDebugValue = React$4.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+		var React$4 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState$9 = React$4.useState, useEffect$6 = React$4.useEffect, useLayoutEffect$1 = React$4.useLayoutEffect, useDebugValue = React$4.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
 		exports.useSyncExternalStore = void 0 !== React$4.useSyncExternalStore ? React$4.useSyncExternalStore : shim;
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
@@ -29280,13 +29360,186 @@ function Badge({ className, variant, ...props }) {
 		...props
 	});
 }
+function EditTrackDialog({ track, open, onOpenChange }) {
+	const { updateTrack } = useLibrary();
+	const [formData, setFormData] = (0, import_react.useState)({
+		title: "",
+		artist: "",
+		album: "",
+		moment: "Geral"
+	});
+	const [isSaving, setIsSaving] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (track) setFormData({
+			title: track.title,
+			artist: track.artist,
+			album: track.album,
+			moment: track.moment || "Geral"
+		});
+	}, [track, open]);
+	const handleSave = async () => {
+		if (!track) return;
+		setIsSaving(true);
+		try {
+			await updateTrack(track.id, formData);
+			onOpenChange(false);
+		} catch (error) {} finally {
+			setIsSaving(false);
+		}
+	};
+	const handleChange = (field, value) => {
+		setFormData((prev) => ({
+			...prev,
+			[field]: value
+		}));
+	};
+	if (!track) return null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
+		open,
+		onOpenChange,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
+			className: "w-[95vw] max-w-lg max-h-[85vh] flex flex-col p-0 gap-0 bg-background border-zinc-800 text-foreground overflow-hidden sm:rounded-xl",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
+					className: "p-6 border-b border-zinc-800 bg-background z-20 shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-5 w-5 text-primary" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "text-left",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
+								className: "text-xl font-bold tracking-tight text-white",
+								children: "Editar Música"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogDescription, {
+								className: "text-zinc-400 mt-0.5",
+								children: "Atualize as informações da música."
+							})]
+						})]
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollArea, {
+					className: "flex-1 w-full bg-background/50 min-h-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-6 space-y-5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
+									className: "flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-wider",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "h-3.5 w-3.5" }), "Título"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									value: formData.title,
+									onChange: (e) => handleChange("title", e.target.value),
+									className: "bg-zinc-900/50 border-zinc-800 focus:border-primary/50 focus:ring-primary/20",
+									placeholder: "Nome da música"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
+									className: "flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-wider",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "h-3.5 w-3.5" }), "Artista"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									value: formData.artist,
+									onChange: (e) => handleChange("artist", e.target.value),
+									className: "bg-zinc-900/50 border-zinc-800 focus:border-primary/50 focus:ring-primary/20",
+									placeholder: "Nome do artista"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
+									className: "flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-wider",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Disc, { className: "h-3.5 w-3.5" }), "Álbum"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									value: formData.album,
+									onChange: (e) => handleChange("album", e.target.value),
+									className: "bg-zinc-900/50 border-zinc-800 focus:border-primary/50 focus:ring-primary/20",
+									placeholder: "Nome do álbum"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
+									className: "flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-wider",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-3.5 w-3.5" }), "Momento Ritual"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									value: formData.moment,
+									onValueChange: (val) => handleChange("moment", val),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+										className: "bg-zinc-900/50 border-zinc-800 focus:border-primary/50 focus:ring-primary/20",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Selecione o momento" })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, {
+										className: "bg-zinc-950 border-zinc-800",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "Geral",
+												children: "Geral"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "Abertura",
+												children: "Abertura"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "Entrada",
+												children: "Entrada"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "Circulação",
+												children: "Circulação"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "Encerramento",
+												children: "Encerramento"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+												value: "Banquete",
+												children: "Banquete"
+											})
+										]
+									})]
+								})]
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
+					className: "p-6 border-t border-zinc-800 bg-background z-20 shrink-0 gap-3 sm:gap-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: "ghost",
+						onClick: () => onOpenChange(false),
+						disabled: isSaving,
+						className: "text-zinc-400 hover:text-white hover:bg-zinc-900 w-full sm:w-auto",
+						children: "Cancelar"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						onClick: handleSave,
+						disabled: isSaving,
+						className: "bg-primary text-black hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(34,197,94,0.15)] w-full sm:w-auto ml-0 sm:ml-2",
+						children: isSaving ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin" }), "Salvando..."]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "h-4 w-4 mr-2" }), "Salvar Alterações"] })
+					})]
+				})
+			]
+		})
+	});
+}
 function TrackList({ tracks, contextTracks, showAlbum = true }) {
 	const { currentTrack, isPlaying, playTrack, togglePlay } = usePlayer();
+	const [editingTrack, setEditingTrack] = (0, import_react.useState)(null);
 	const handlePlay = (track) => {
 		if (currentTrack?.id === track.id) togglePlay();
 		else playTrack(track, contextTracks || tracks);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
+	const handleEditClick = (e, track) => {
+		e.stopPropagation();
+		setEditingTrack(track);
+	};
+	const isEditable = (track) => track.id.startsWith("local-");
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
 		className: "[&_tr]:border-b-[#282828]",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 			className: "hover:bg-transparent",
@@ -29304,11 +29557,13 @@ function TrackList({ tracks, contextTracks, showAlbum = true }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 					className: "text-right",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-4 w-4 inline ml-auto" })
-				})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, { className: "w-[50px]" })
 			]
 		})
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, { children: tracks.map((track, index$1) => {
 		const isCurrent = currentTrack?.id === track.id;
+		const canEdit = isEditable(track);
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
 			className: "group border-transparent hover:bg-white/5 cursor-pointer transition-colors",
 			onDoubleClick: () => handlePlay(track),
@@ -29363,10 +29618,22 @@ function TrackList({ tracks, contextTracks, showAlbum = true }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 					className: "text-right text-muted-foreground font-variant-numeric tabular-nums",
 					children: formatTime(track.duration)
-				})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, { children: canEdit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					variant: "ghost",
+					size: "icon",
+					className: "h-8 w-8 text-zinc-500 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity",
+					onClick: (e) => handleEditClick(e, track),
+					title: "Editar música",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-4 w-4" })
+				}) })
 			]
 		}, track.id);
-	}) })] });
+	}) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditTrackDialog, {
+		track: editingTrack,
+		open: !!editingTrack,
+		onOpenChange: (open) => !open && setEditingTrack(null)
+	})] });
 }
 var Index = () => {
 	const [greeting, setGreeting] = (0, import_react.useState)("");
@@ -30202,4 +30469,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-B_idE-_3.js.map
+//# sourceMappingURL=index-Cx8AbdCP.js.map

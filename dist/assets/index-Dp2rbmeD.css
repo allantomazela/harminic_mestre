@@ -1490,6 +1490,17 @@ body{
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+@keyframes spin{
+
+  to{
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin{
+  animation: spin 1s linear infinite;
+}
+
 .cursor-default{
   cursor: default;
 }
@@ -1652,6 +1663,12 @@ body{
   margin-bottom: calc(1rem * var(--tw-space-y-reverse));
 }
 
+.space-y-5 > :not([hidden]) ~ :not([hidden]){
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
+
 .space-y-6 > :not([hidden]) ~ :not([hidden]){
   --tw-space-y-reverse: 0;
   margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
@@ -1806,6 +1823,10 @@ body{
   border-color: hsl(var(--border) / 0.5);
 }
 
+.border-current{
+  border-color: currentColor;
+}
+
 .border-destructive{
   border-color: hsl(var(--destructive));
 }
@@ -1954,6 +1975,10 @@ body{
   background-color: hsl(var(--primary));
 }
 
+.bg-primary\/10{
+  background-color: hsl(var(--primary) / 0.1);
+}
+
 .bg-primary\/20{
   background-color: hsl(var(--primary) / 0.2);
 }
@@ -2007,6 +2032,15 @@ body{
 
 .bg-zinc-900\/40{
   background-color: rgb(24 24 27 / 0.4);
+}
+
+.bg-zinc-900\/50{
+  background-color: rgb(24 24 27 / 0.5);
+}
+
+.bg-zinc-950{
+  --tw-bg-opacity: 1;
+  background-color: rgb(9 9 11 / var(--tw-bg-opacity, 1));
 }
 
 .bg-gradient-to-b{
@@ -3223,6 +3257,10 @@ body{
 
 .focus\:ring-primary:focus{
   --tw-ring-color: hsl(var(--primary));
+}
+
+.focus\:ring-primary\/20:focus{
+  --tw-ring-color: hsl(var(--primary) / 0.2);
 }
 
 .focus\:ring-ring:focus{

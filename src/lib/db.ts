@@ -36,6 +36,11 @@ export const getAllTracks = async (): Promise<LocalTrack[]> => {
   return db.getAll('tracks')
 }
 
+export const getTrack = async (id: string): Promise<LocalTrack | undefined> => {
+  const db = await initDB()
+  return db.get('tracks', id)
+}
+
 export const getTracksByMoment = async (
   moment: string,
 ): Promise<LocalTrack[]> => {

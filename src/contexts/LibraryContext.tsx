@@ -9,6 +9,7 @@ import { Track } from '@/lib/mock-data'
 import {
   getAllTracks,
   saveTrack,
+  getTrack,
   LocalTrack,
   convertLocalTrackToTrack,
 } from '@/lib/db'
@@ -22,6 +23,7 @@ interface LibraryContextType {
     files: File[],
     metadata: { moment: string; artist: string }[],
   ) => Promise<void>
+  updateTrack: (id: string, updates: Partial<Track>) => Promise<void>
 }
 
 const LibraryContext = createContext<LibraryContextType | undefined>(undefined)
@@ -106,9 +108,40 @@ export const LibraryProvider: React.FC<{ children: ReactNode }> = ({
     }
   }
 
+  const updateTrack = async (id: string, updates: Partial<Track>) => {
+    try {
+      const existingTrack = await getTrack(id)
+      if (!existingTrack) {
+        throw new Error('Música não encontrada no banco de dados')
+      }
+
+      const updatedTrack: LocalTrack = {
+        ...existingTrack,
+        title: updates.title ?? existingTrack.title,
+        artist: updates.artist ?? existingTrack.artist,
+        album: updates.album ?? existingTrack.album,
+        moment: updates.moment ?? existingTrack.moment,
+      }
+
+      await saveTrack(updatedTrack)
+      await refreshLibrary()
+      toast.success('Música atualizada com sucesso!')
+    } catch (error) {
+      console.error('Update failed:', error)
+      toast.error('Falha ao atualizar música')
+      throw error
+    }
+  }
+
   return (
     <LibraryContext.Provider
-      value={{ localTracks, isLoading, refreshLibrary, importTracks }}
+      value={{
+        localTracks,
+        isLoading,
+        refreshLibrary,
+        importTracks,
+        updateTrack,
+      }}
     >
       {children}
     </LibraryContext.Provider>
