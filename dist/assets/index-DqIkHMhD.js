@@ -18990,6 +18990,20 @@ var Disc = createLucideIcon("disc", [["circle", {
 	r: "2",
 	key: "1c9p78"
 }]]);
+var FileHeadphone = createLucideIcon("file-headphone", [
+	["path", {
+		d: "M4 6.835V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-.343",
+		key: "1vfytu"
+	}],
+	["path", {
+		d: "M14 2v5a1 1 0 0 0 1 1h5",
+		key: "wfsgrz"
+	}],
+	["path", {
+		d: "M2 19a2 2 0 0 1 4 0v1a2 2 0 0 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 0 1-4 0v-1a2 2 0 0 1 4 0",
+		key: "1etmh7"
+	}]
+]);
 var FolderDown = createLucideIcon("folder-down", [
 	["path", {
 		d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
@@ -19131,24 +19145,6 @@ var MonitorSpeaker = createLucideIcon("monitor-speaker", [
 		cy: "15",
 		r: "1",
 		key: "tqvash"
-	}]
-]);
-var Music = createLucideIcon("music", [
-	["path", {
-		d: "M9 18V5l12-2v13",
-		key: "1jmyc2"
-	}],
-	["circle", {
-		cx: "6",
-		cy: "18",
-		r: "3",
-		key: "fqmcym"
-	}],
-	["circle", {
-		cx: "18",
-		cy: "16",
-		r: "3",
-		key: "1hluhg"
 	}]
 ]);
 var Pause = createLucideIcon("pause", [["rect", {
@@ -27689,7 +27685,11 @@ function ImportWizard({ children }) {
 	const [isImporting, setIsImporting] = (0, import_react.useState)(false);
 	const handleFileSelect = (e) => {
 		if (e.target.files && e.target.files.length > 0) {
-			const newItems = Array.from(e.target.files).map((file) => ({
+			const newFiles = Array.from(e.target.files);
+			const validFiles = newFiles.filter((file) => file.type.startsWith("audio/"));
+			if (validFiles.length < newFiles.length) toast.error("Alguns arquivos não foram importados pois não são arquivos de áudio válidos.");
+			const newItems = validFiles.map((file) => ({
+				id: Math.random().toString(36).substr(2, 9),
 				file,
 				moment: "Geral",
 				artist: "Orquestra Local"
@@ -27815,7 +27815,7 @@ function ImportWizard({ children }) {
 									className: "bg-zinc-900/40 border border-zinc-800 rounded-lg p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-4 group hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all duration-200",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "h-10 w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-zinc-800 mt-1 sm:mt-0 shadow-sm",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "h-5 w-5 text-primary" })
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileHeadphone, { className: "h-5 w-5 text-primary" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex-1 space-y-3 w-full min-w-0",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -27829,9 +27829,10 @@ function ImportWizard({ children }) {
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 													className: "text-[10px] text-zinc-500 uppercase tracking-wider font-semibold",
 													children: [
-														"Local • ",
-														Math.round(item.file.size / 1024),
-														" KB"
+														"Local •",
+														" ",
+														(item.file.size / 1024 / 1024).toFixed(2),
+														" MB"
 													]
 												})]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
@@ -27904,7 +27905,7 @@ function ImportWizard({ children }) {
 											})]
 										})]
 									})]
-								}, idx))
+								}, item.id))
 							})]
 						})]
 					})
@@ -30201,4 +30202,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
 var App_default = App;
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App_default, {}));
 
-//# sourceMappingURL=index-GpUDHY_w.js.map
+//# sourceMappingURL=index-DqIkHMhD.js.map

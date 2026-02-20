@@ -19,11 +19,13 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useLibrary } from '@/contexts/LibraryContext'
-import { Upload, Music, Plus, Trash2 } from 'lucide-react'
+import { Upload, Plus, Trash2, FileAudio } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { cn } from '@/lib/utils'
+import { toast } from 'sonner'
 
 interface ImportItem {
+  id: string
   file: File
   moment: string
   artist: string
@@ -42,11 +44,24 @@ export function ImportWizard({ children }: ImportWizardProps) {
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      const newItems = Array.from(e.target.files).map((file) => ({
+      const newFiles = Array.from(e.target.files)
+      const validFiles = newFiles.filter((file) =>
+        file.type.startsWith('audio/'),
+      )
+
+      if (validFiles.length < newFiles.length) {
+        toast.error(
+          'Alguns arquivos não foram importados pois não são arquivos de áudio válidos.',
+        )
+      }
+
+      const newItems = validFiles.map((file) => ({
+        id: Math.random().toString(36).substr(2, 9),
         file,
         moment: 'Geral',
         artist: 'Orquestra Local',
       }))
+
       setItems((prev) => [...prev, ...newItems])
     }
     // Reset input to allow selecting the same file again
@@ -103,13 +118,13 @@ export function ImportWizard({ children }: ImportWizardProps) {
 
       {/* 
         Responsive Modal Structure:
-        - w-[95vw] sm:max-w-3xl: Adapts to screen width, larger on desktop
-        - max-h-[90vh]: Prevents overflow on vertical axis
-        - flex flex-col: Enables sticky header/footer pattern
+        - w-[95vw] sm:max-w-3xl: Adapts to screen width
+        - max-h-[90vh]: Constrains height to viewport, forcing scroll if content is too long
+        - flex flex-col: Enables sticky header/footer layout
         - overflow-hidden: Contains the scroll area
       */}
       <DialogContent className="w-[95vw] max-w-3xl max-h-[90vh] flex flex-col p-0 gap-0 bg-black border-zinc-800 text-white shadow-2xl overflow-hidden sm:rounded-xl">
-        {/* Fixed Header */}
+        {/* Sticky Header */}
         <DialogHeader className="p-4 sm:p-6 border-b border-zinc-800 bg-black z-20 shrink-0">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-zinc-900 flex items-center justify-center border border-zinc-800 shrink-0">
@@ -126,11 +141,12 @@ export function ImportWizard({ children }: ImportWizardProps) {
           </div>
         </DialogHeader>
 
-        {/* Scrollable Content Area - Only this part scrolls */}
-        {/* min-h-0 ensures the flex item can shrink properly to allow scrolling */}
+        {/* Scrollable Content Area */}
+        {/* flex-1 ensures it takes all available remaining space */}
+        {/* min-h-0 is crucial for nested flex scrolling */}
         <ScrollArea className="flex-1 w-full bg-black/50 min-h-0">
           <div className="p-4 sm:p-6 space-y-6">
-            {/* Upload Area - Remains in scroll flow but styled to look distinct */}
+            {/* Upload Area - Part of scroll flow */}
             <div
               className={cn(
                 'border-2 border-dashed border-zinc-800 rounded-xl p-6 sm:p-8 text-center transition-all duration-300 cursor-pointer group relative overflow-hidden',
@@ -186,17 +202,17 @@ export function ImportWizard({ children }: ImportWizardProps) {
                 <div className="space-y-3">
                   {items.map((item, idx) => (
                     <div
-                      key={idx}
+                      key={item.id}
                       className="bg-zinc-900/40 border border-zinc-800 rounded-lg p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-4 group hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all duration-200"
                     >
-                      {/* Icon - Fixed size to prevent shrinking */}
+                      {/* Icon */}
                       <div className="h-10 w-10 rounded-md bg-black flex items-center justify-center shrink-0 border border-zinc-800 mt-1 sm:mt-0 shadow-sm">
-                        <Music className="h-5 w-5 text-primary" />
+                        <FileAudio className="h-5 w-5 text-primary" />
                       </div>
 
                       {/* Content Container */}
                       <div className="flex-1 space-y-3 w-full min-w-0">
-                        {/* Title and Actions Row */}
+                        {/* Title and Remove Button */}
                         <div className="flex items-start justify-between gap-4">
                           <div className="space-y-0.5 min-w-0 flex-1">
                             <p
@@ -206,7 +222,8 @@ export function ImportWizard({ children }: ImportWizardProps) {
                               {item.file.name}
                             </p>
                             <p className="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">
-                              Local • {Math.round(item.file.size / 1024)} KB
+                              Local •{' '}
+                              {(item.file.size / 1024 / 1024).toFixed(2)} MB
                             </p>
                           </div>
                           <Button
@@ -219,7 +236,7 @@ export function ImportWizard({ children }: ImportWizardProps) {
                           </Button>
                         </div>
 
-                        {/* Responsive Inputs Grid - Preserves layout on mobile */}
+                        {/* Responsive Inputs Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
                           <div className="space-y-1.5 w-full">
                             <Label className="text-[10px] text-zinc-500 font-bold tracking-wider uppercase pl-0.5">
@@ -297,7 +314,7 @@ export function ImportWizard({ children }: ImportWizardProps) {
           </div>
         </ScrollArea>
 
-        {/* Fixed Footer */}
+        {/* Sticky Footer */}
         <DialogFooter className="p-4 sm:p-6 border-t border-zinc-800 bg-black z-20 shrink-0 gap-3 sm:gap-0">
           <Button
             variant="ghost"
